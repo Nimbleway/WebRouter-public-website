@@ -926,9 +926,9 @@ const rows=document.getElementById('wb-rows'),tabs=document.getElementById('wb-t
 const D=[['Claude Sonnet 5.5','Anthropic',83.3,91.2,528,164,44,21],['Claude Opus 5.5','Anthropic',83.0,90.8,754,252,47,21],['Claude Haiku 5.5','Anthropic',81.7,87.9,48,21,13,17],
  ['GPT-5.6 Luna','OpenAI',83.3,88.4,33,21,12,34],['GPT-6.2 Astra','OpenAI',85.3,90.2,233,195,15,38],['GPT-6.1 Sol','OpenAI',85.9,90.4,106,67,16,35],['GPT-6.2 Sol','OpenAI',84.6,88.7,72,52,12,28]];
 const lg=Math.log10;
-const M={q:{i:2,title:'Quality score (0–100), higher is better',lo:80,hi:95,ticks:[80,85,90,95],pos:v=>(v-80)/15,f:v=>v.toFixed(1)},
- c:{i:4,title:'Cost, lower is better (log scale)',ticks:[20,50,100,250,500,1000],pos:v=>(lg(v)-lg(20))/(lg(1000)-lg(20)),f:v=>'$'+v.toLocaleString('en-US')},
- l:{i:6,title:'Seconds per question, lower is better',ticks:[0,10,20,30,40,50],pos:v=>v/50,f:v=>v+'s'}};
+const M={q:{i:2,title:'Quality score (0–100)',lo:80,hi:95,ticks:[80,85,90,95],pos:v=>(v-80)/15,f:v=>v.toFixed(1)},
+ c:{i:4,title:'Cost (log scale)',ticks:[20,50,100,250,500,1000],pos:v=>(lg(v)-lg(20))/(lg(1000)-lg(20)),f:v=>'$'+v.toLocaleString('en-US')},
+ l:{i:6,title:'Seconds per question',ticks:[0,10,20,30,40,50],pos:v=>v/50,f:v=>v+'s'}};
 function draw(k){const m=M[k];const pct=v=>(Math.max(0,Math.min(1,m.pos(v)))*100).toFixed(2)+'%';
  const grid=m.ticks.map(t=>`<i style="left:${pct(t)}"></i>`).join('');
  rows.innerHTML=D.map(d=>{const a=d[m.i],b=d[m.i+1],l=Math.min(m.pos(a),m.pos(b)),r=Math.max(m.pos(a),m.pos(b));
