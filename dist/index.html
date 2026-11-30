@@ -500,7 +500,7 @@ html[data-display=phosphor] #main #web-tools .wt-title{color:var(--ink)}
 #main #bench-cards .bx-flow{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,340px) minmax(150px,1fr) minmax(0,400px);align-items:center}
 #main #bench-cards .bx-query{background:var(--card);border:1px solid var(--ink);padding:20px 22px;box-shadow:4px 4px 0 rgba(32,44,38,.08)}
 #main #bench-cards .bx-q-label{display:block;font:bold 11px var(--mono);letter-spacing:.88px;text-transform:uppercase;color:var(--muted2);margin-bottom:10px}
-#main #bench-cards .bx-q-text{font:600 21px/1.3 var(--sans);letter-spacing:-.4px;color:var(--ink);margin:0 0 14px}
+#main #bench-cards .bx-q-text{font:600 21px/1.3 var(--sans);letter-spacing:-.4px;color:var(--ink);margin:0}
 #main #bench-cards .bx-q-task{display:inline-flex;align-items:center;gap:8px;font:bold 10.5px var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--muted2)}
 #main #bench-cards .bx-q-task i{width:8px;height:8px;background:var(--c)}
 #main #bench-cards .bx-hub{margin:0 auto;padding:12px 20px}
@@ -594,7 +594,7 @@ html{scroll-padding-top:110px}
 <div class="bx-stage bx-v4" id="bx-stage">
 <svg class="bx-wires" id="bx-wires" aria-hidden="true"></svg>
 <div class="bx-flow">
-<div class="bx-query" id="bx-query"><span class="bx-q-label">Your agent asks</span><p class="bx-q-text" id="bx-text"></p><span class="bx-q-task" id="bx-task"></span></div>
+<div class="bx-query" id="bx-query"><span class="bx-q-label">Your agent asks</span><p class="bx-q-text" id="bx-text"></p></div>
 <div class="br-hub bx-hub" id="bx-hub"><span class="wordmark" aria-label="WebRouter"><span class="brand-icon" aria-hidden="true"></span>webrouter</span></div>
 <div class="bx-tools" id="bx-tools" aria-live="polite"></div>
 </div>
@@ -869,7 +869,7 @@ const WHY={depth:'Highest accuracy across relevant benchmarks',balanced:'Best ba
 function render(r){const C=CATS[r.cat];cards.innerHTML=r.ids.map(id=>card(byId[id])).join('');
  const [ranked]=rank(aggregate(r.ids.filter(id=>byId[id].cat===r.cat)),{score:'avg',lat:'lat',cost:'cost'});
  const val=x=>opt==='cost'?C.costFmt(x.cost):opt==='latency'?fmtLat(x.lat):x.avg.toFixed(1)+'%';
- $('bx-text').textContent='“'+r.text+'”';const t=$('bx-task');t.style.setProperty('--c',`var(--c-${r.cat})`);t.innerHTML=`<i></i>${r.task}`;
+ $('bx-text').textContent='“'+r.text+'”';
  const pick=ranked[0],alt=ranked[1];
  const order=[3,1,0,2,4].filter(i=>ranked[i]);
  tools.innerHTML=order.map(i=>{const x=ranked[i];const logo=`<img src="assets/vendors/${x.v}.png" alt="${NAMES[x.v]}" style="--s:${LS[x.v]||1}">`;
