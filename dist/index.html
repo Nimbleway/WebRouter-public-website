@@ -570,6 +570,26 @@ body>header.shell{position:sticky;top:0;z-index:55;background:var(--paper);box-s
 html{scroll-padding-top:110px}
 @media(min-width:900px){.oa-float{left:50%;top:calc((var(--navh,88px) - 48px)/2);transform:translate(-50%,-12px)}.oa-float.show{transform:translateX(-50%)}}
 @media(max-width:899px){.oa-float{top:calc(var(--navh,76px) + 8px)}}
+
+/* request access popup + HubSpot form (2026-11-30) */
+#run .run-card button.btn{cursor:pointer}
+.ra-dialog .ra-kicker{color:var(--deep)}
+.ra-form{margin-top:14px}
+.ra-form .hs-form fieldset{max-width:none!important}
+.ra-form .hs-form .hs-form-field{margin:0 0 14px}
+.ra-form .hs-form .hs-form-field>label{display:block;font:bold 11px var(--mono);letter-spacing:.7px;text-transform:uppercase;color:var(--muted2);margin-bottom:6px}
+.ra-form .hs-form .hs-form-required{color:var(--deep);margin-left:2px}
+.ra-form .hs-form .input{margin:0!important}
+.ra-form .hs-form input.hs-input:not([type=checkbox]):not([type=radio]){width:100%!important;box-sizing:border-box;font:15px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:0;padding:11px 12px}
+.ra-form .hs-form input.hs-input:focus{outline:2px solid var(--orange);outline-offset:-1px;border-color:var(--orange)}
+.ra-form .hs-form .hs-error-msgs{list-style:none;margin:6px 0 0;padding:0;font:12px var(--sans);color:var(--deep)}
+.ra-form .hs-form .legal-consent-container,.ra-form .hs-form .hs-richtext{font:12px/1.5 var(--sans);color:var(--muted2)}
+.ra-form .hs-form .legal-consent-container a,.ra-form .hs-richtext a{color:inherit}
+.ra-form .hs-form .actions{margin-top:16px}
+.ra-form .hs-form input[type=submit]{width:100%;cursor:pointer;min-height:48px;border:1px solid var(--orange);border-radius:2px;background:var(--orange);color:#fff8e6;font:bold 11px var(--mono);letter-spacing:.3px;text-transform:uppercase}
+.ra-form .hs-form input[type=submit]:hover{box-shadow:3px 3px 0 var(--ink)}
+.ra-form .submitted-message{font:16px/1.5 var(--sans);color:var(--ink);padding:18px 0 6px}
+.ra-form .submitted-message p{text-align:left!important}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&display=swap" rel="stylesheet">
 </head>
@@ -606,7 +626,7 @@ html{scroll-padding-top:110px}
 
 <section class="bench shell" id="bench" aria-labelledby="bench-title"><h2 id="bench-title">Data-driven Web Routing Makes your Models Smarter</h2><p class="wb-sub">The same model answers 188 questions twice: once with its own built-in web search, and once with WebRouter as its web tool, on the same budget.</p><div class="wb-tabs" id="wb-tabs" role="tablist" aria-label="Measure"><button type="button" role="tab" data-m="q" aria-selected="true">Quality</button><button type="button" role="tab" data-m="c" aria-selected="false">Cost</button><button type="button" role="tab" data-m="l" aria-selected="false">Latency</button></div><figure class="wb-chart" id="wb-chart"><figcaption class="wb-legend"><span><i class="wb-dot own"></i>Model with its own web search</span><span><i class="wb-dot wr"></i>Model with WebRouter</span></figcaption><div class="wb-rows" id="wb-rows"></div></figure><p class="wb-src">Source: <a href="https://webench.net/" target="_blank" rel="noopener">WebBench</a> · 188 questions across search, research, extract and browse · judged by wce-judge-v3.3 · 26 Nov 2026</p><div class="bx-foot"><h3 class="br-sub">Task routing based on 100s of benchmarks</h3>
 <a class="br-link" href="https://webench.net/" target="_blank" rel="noopener">See all benchmark data <span aria-hidden="true">↗</span></a></div></section>
-<section class="run shell" id="run" aria-labelledby="run-title"><h2 id="run-title">Managed by you, or by Nimble</h2><div class="run-grid"><article class="run-card own"><span class="run-kicker">Open source · Free</span><h3>WebRouter</h3><ul><li>Apache 2.0</li><li>Bring your own provider keys</li><li>Start with no keys and use the monthly allowance</li></ul><a class="btn" href="https://github.com/Nimbleway/webrouter" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a></article><article class="run-card managed"><span class="run-kicker">Managed by Nimble</span><h3>Managed WebRouter</h3><ul><li>Built-in keys for every provider (or bring your own keys and pricing)</li><li>One bill</li><li>Logs, cost analytics, search governance and team controls</li></ul><a class="btn orange" href="mailto:yanivm@nimbleway.com?subject=Managed%20WebRouter%20access">Request access <span aria-hidden="true">↗</span></a></article></div></section>
+<section class="run shell" id="run" aria-labelledby="run-title"><h2 id="run-title">Managed by you, or by Nimble</h2><div class="run-grid"><article class="run-card own"><span class="run-kicker">Open source · Free</span><h3>WebRouter</h3><ul><li>Apache 2.0</li><li>Bring your own provider keys</li><li>Start with no keys and use the monthly allowance</li></ul><a class="btn" href="https://github.com/Nimbleway/webrouter" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a></article><article class="run-card managed"><span class="run-kicker">Managed by Nimble</span><h3>Managed WebRouter</h3><ul><li>Built-in keys for every provider (or bring your own keys and pricing)</li><li>One bill</li><li>Logs, cost analytics, search governance and team controls</li></ul><button type="button" class="btn orange" id="request-access">Request access <span aria-hidden="true">→</span></button></article></div><dialog class="vs-dialog ra-dialog" id="access-dialog" aria-labelledby="ra-title"><div class="vs-inner"><button type="button" class="vs-close" id="ra-close" aria-label="Close">×</button><span class="run-kicker ra-kicker">Managed by Nimble</span><h3 id="ra-title">Request access to Managed WebRouter</h3><p class="vs-lead">Built-in keys for every provider, one bill, and logs, cost analytics and team controls. Tell us who you are and we’ll be in touch.</p><div id="hs-access" class="ra-form"><p class="vs-hint">Loading form…</p></div></div></dialog></section>
 <section class="vendors shell" id="vendors"><div class="section-heading"><div><h2 class="vendors-title"><span>One Interface to Use the Best Web Providers</span></h2><p class="vendors-sub">See WebRouter’s supported providers</p></div></div><div class="vendor-toolbar"><div class="vendor-filters" aria-label="Filter vendors by capability"><button type="button" data-vendor-filter="all" aria-pressed="true">ALL <span>22</span></button><button type="button" data-vendor-filter="search" aria-pressed="false">SEARCH <span>11</span></button><button type="button" data-vendor-filter="extract" aria-pressed="false">EXTRACT <span>10</span></button><button type="button" data-vendor-filter="research" aria-pressed="false">RESEARCH <span>5</span></button><button type="button" data-vendor-filter="browse" aria-pressed="false">BROWSE <span>7</span></button><button type="button" data-vendor-filter="dataset" aria-pressed="false">DATASET <span>0</span></button></div></div><div class="vendor-grid" id="vendor-grid"></div><div class="vendor-empty" id="vendor-empty" hidden><strong>No matching vendors.</strong><p>Try another name or capability.</p><button type="button" class="btn small secondary" id="reset-vendors">Reset filters ↺</button></div><dialog class="vs-dialog" id="vendor-submit" aria-labelledby="vs-title">
 <div class="vs-inner">
 <button type="button" class="vs-close" id="vs-close" aria-label="Close">×</button>
@@ -901,4 +921,18 @@ tabs.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{tab
 draw('q');
 })();</script>
 <script>(()=>{const h=document.querySelector('body>header.shell');if(!h)return;const set=()=>document.documentElement.style.setProperty('--navh',h.offsetHeight+'px');set();addEventListener('resize',set);})();</script>
+<script>(()=>{'use strict';
+const dlg=document.getElementById('access-dialog'),btn=document.getElementById('request-access');if(!dlg||!btn)return;
+let loaded=false;
+function mount(){if(loaded)return;loaded=true;
+ const go=()=>window.hbspt&&hbspt.forms.create({region:'eu1',portalId:'25261454',formId:'bfde599a-5f86-4895-9c2d-eaa7eba07722',target:'#hs-access',
+  onFormReady:()=>{const h=document.querySelector('#hs-access .vs-hint');if(h)h.remove();}});
+ if(window.hbspt)return go();
+ const sc=document.createElement('script');sc.src='https://js-eu1.hsforms.net/forms/embed/v2.js';sc.charset='utf-8';sc.onload=go;
+ sc.onerror=()=>{document.getElementById('hs-access').innerHTML='<p class="vs-hint">The form didn’t load. Email <a href="mailto:yanivm@nimbleway.com?subject=Managed%20WebRouter%20access">yanivm@nimbleway.com</a> instead.</p>';};
+ document.head.append(sc);}
+btn.addEventListener('click',()=>{mount();dlg.showModal();});
+document.getElementById('ra-close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+})();</script>
 </body></html>
