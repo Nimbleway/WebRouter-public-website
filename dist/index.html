@@ -564,6 +564,12 @@ a.managed-cta{text-decoration:none}
 #main .hero-art.hero-art-v2 .hr-s{stroke-width:2}
 #main .hero-art.hero-art-v2 .hr-cable{stroke-width:5}
 @media(max-width:899px){#main .hero-art.hero-art-v2 .hr-svg{max-width:360px;margin:0 auto}#main .hero-art.hero-art-v2 .hr-lbl{font-size:15.5px;letter-spacing:-.6px}}
+
+/* sticky top nav (2026-11-30) */
+body>header.shell{position:sticky;top:0;z-index:55;background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax)}
+html{scroll-padding-top:110px}
+@media(min-width:900px){.oa-float{left:50%;top:calc((var(--navh,88px) - 48px)/2);transform:translate(-50%,-12px)}.oa-float.show{transform:translateX(-50%)}}
+@media(max-width:899px){.oa-float{top:calc(var(--navh,76px) + 8px)}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&display=swap" rel="stylesheet">
 </head>
@@ -894,4 +900,5 @@ function draw(k){const m=M[k];const pct=v=>(Math.max(0,Math.min(1,m.pos(v)))*100
 tabs.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{tabs.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));draw(b.dataset.m);}));
 draw('q');
 })();</script>
+<script>(()=>{const h=document.querySelector('body>header.shell');if(!h)return;const set=()=>document.documentElement.style.setProperty('--navh',h.offsetHeight+'px');set();addEventListener('resize',set);})();</script>
 </body></html>
