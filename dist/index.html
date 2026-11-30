@@ -591,6 +591,22 @@ html{scroll-padding-top:110px}
 .ra-form .submitted-message{font:16px/1.5 var(--sans);color:var(--ink);padding:18px 0 6px}
 .ra-form .submitted-message p{text-align:left!important}
 #main #run .run-card h3{margin-top:0}#main #run .run-card li a{color:inherit;text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}#main #run .run-card li a:hover{color:var(--deep)}
+
+/* wider side gutters (+50%) and slightly smaller type (2026-11-30) */
+:root,:root[data-display]{--frame:min(1200px,calc(100% - 48px))}
+.shell{width:min(1080px,calc(100% - 168px))}
+@media(max-width:1120px){.shell{width:calc(100% - 128px)}}
+@media(max-width:899px){.shell{width:calc(100% - 80px)}}
+@media(max-width:640px){.shell{width:calc(100% - 48px)}}
+@media(min-width:1121px){
+ #main .hero-h1{font-size:46px}
+ #main .hero-sub{font-size:16px}
+ #main .wt-head h2,#main .bx-head h2,#main .bench h2,#main .vendors .vendors-title,#main #run h2{font-size:52px;line-height:1.12;letter-spacing:-2px}
+ #main .closing-h{font-size:66px;line-height:52px}
+ #main .ch-box{height:72px;padding-top:9px}
+ #main .manual-card h3{font-size:26px}
+}
+@media(min-width:900px) and (max-width:1120px){#main .hero-h1{font-size:36px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&display=swap" rel="stylesheet">
 </head>
