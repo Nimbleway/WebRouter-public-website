@@ -434,20 +434,6 @@ html[data-display=phosphor] #main #web-tools .wt-title{color:var(--ink)}
 #main #bench-cards .bx-row.fade3{opacity:.2}
 #main #bench-cards .bx-chart{max-height:none}
 #main #bench-cards{padding-bottom:72px}
-@media(min-width:900px){
- #main #bench-cards .bx-stage{display:grid;grid-template-columns:minmax(0,430px) minmax(250px,1fr) minmax(0,400px);align-items:center}
- #main #bench-cards .bx-cards{grid-template-columns:1fr;gap:14px}
- #main #bench-cards .bx-card{padding:16px 20px 16px}
- #main #bench-cards .bx-hub{margin:0 auto}
- #main #bench-cards .bx-hub::after{content:none}
- #main #bench-cards .bx-hub .wordmark{font-size:22px}
- #main #bench-cards .bx-router{margin:0;position:relative;z-index:1}
- #main #bench-cards .br-router-body{display:flex;flex-direction:column;align-items:stretch;gap:26px;padding:30px 28px}
- #main #bench-cards .br-req-text{font-size:28px;letter-spacing:-1.2px}
- #main #bench-cards .br-pick{width:100%}
- #main #bench-cards .bx-wires{display:block}
- #main #bench-cards .bx-wires path.hub{stroke:var(--orange);stroke-width:3;opacity:1}
-}
 
 #main #bench .wb-sub{max-width:760px;margin:-18px auto 28px;text-align:center;font:17px/1.55 var(--sans);color:var(--muted2)}
 #main #bench .wb-tabs{display:flex;justify-content:center;margin:0 0 28px}
@@ -494,6 +480,62 @@ html[data-display=phosphor] #main #web-tools .wt-title{color:var(--ink)}
 @media(min-width:1121px){#main .hero-art.hero-art-v2{margin-right:calc((min(1280px,100vw - 32px) - min(1160px,100vw - 180px))/-2)}}
 #main .hero.shell{overflow:visible}
 @media(min-width:900px){#main .ch-box{width:max-content;padding-left:30px;padding-right:30px}#main .ch-wire{left:calc(100% - 15px)}#main .ch-plug{left:calc(100% + 13px)}}
+
+/* v4 (2026-11-30): web tools sizing + routing flow */
+#main #web-tools .wt-q-text{font-size:19px;letter-spacing:-.4px}
+#main #web-tools .wt-res li{padding:8px 0;gap:1px}
+#main #web-tools .wt-url{font-size:10.5px}
+#main #web-tools .wt-title{font-size:14px}
+#main #web-tools .wt-snip{font-size:12.5px}
+#main #web-tools .wt-card{grid-template-columns:150px minmax(0,1fr)}
+#main #web-tools .wt-th{grid-template-columns:150px minmax(0,1fr)}
+#main #web-tools .wt-th span:first-child{text-align:center}
+#main #web-tools .wt-card-head{justify-content:center;align-items:center;padding:12px}
+#main #web-tools .wt-card-head img{height:calc(19px * var(--s,1));width:auto;max-width:100%;max-height:none}
+#main #web-tools .wt-cols{display:flex;flex-direction:column}
+#main #web-tools .wt-cols .wt-card{flex:1}
+@media(max-width:640px){#main #web-tools .wt-card,#main #web-tools .wt-th{grid-template-columns:92px minmax(0,1fr)}#main #web-tools .wt-card-head img{height:calc(15px * var(--s,1))}#main #web-tools .wt-title{font-size:13.5px}#main #web-tools .wt-snip{font-size:12px}}
+
+#main #bench-cards .bx-stage{position:relative;transition:opacity .22s}
+#main #bench-cards .bx-stage.fade{opacity:.15}
+#main #bench-cards .bx-flow{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,340px) minmax(150px,1fr) minmax(0,400px);align-items:center}
+#main #bench-cards .bx-query{background:var(--card);border:1px solid var(--ink);padding:20px 22px;box-shadow:4px 4px 0 rgba(32,44,38,.08)}
+#main #bench-cards .bx-q-label{display:block;font:bold 11px var(--mono);letter-spacing:.88px;text-transform:uppercase;color:var(--muted2);margin-bottom:10px}
+#main #bench-cards .bx-q-text{font:600 21px/1.3 var(--sans);letter-spacing:-.4px;color:var(--ink);margin:0 0 14px}
+#main #bench-cards .bx-q-task{display:inline-flex;align-items:center;gap:8px;font:bold 10.5px var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--muted2)}
+#main #bench-cards .bx-q-task i{width:8px;height:8px;background:var(--c)}
+#main #bench-cards .bx-hub{margin:0 auto;padding:12px 20px}
+#main #bench-cards .bx-hub::after{content:none}
+#main #bench-cards .bx-hub .wordmark{font-size:22px}
+#main #bench-cards .bx-tools{display:flex;flex-direction:column;gap:8px}
+#main #bench-cards .bx-tool{display:flex;align-items:center;justify-content:space-between;gap:14px;height:48px;box-sizing:border-box;padding:0 18px;background:var(--card);border:1px solid var(--line)}
+#main #bench-cards .bx-tool img{height:calc(19px * var(--s,1));width:auto;max-width:160px;display:block}
+#main #bench-cards .bx-tool-val{font:13px var(--mono);color:var(--muted2)}
+#main #bench-cards .bx-tool.f1{opacity:.5}
+#main #bench-cards .bx-tool.f2{opacity:.18}
+#main #bench-cards .bx-tool.win{display:block;height:auto;padding:20px 22px 22px;background:var(--band);border:0;margin:6px 0;box-shadow:5px 5px 0 var(--orange)}
+#main #bench-cards .bx-tool.win .br-pick{width:100%;box-sizing:border-box;padding:14px 16px}
+#main #bench-cards .bx-tool.win .br-pick img{height:calc(24px * var(--s,1));max-width:180px}
+#main #bench-cards .bx-informed{position:relative;z-index:1;text-align:center;margin:90px 0 20px}
+#main #bench-cards .bx-informed span{display:inline-block;font:bold 11px var(--mono);letter-spacing:.88px;text-transform:uppercase;color:var(--muted2);background:var(--paper);padding:5px 12px}
+#main #bench-cards .bx-cards{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#main #bench-cards .bx-card{padding:16px 20px}
+#main #bench-cards .bx-wires{display:block;z-index:0}
+#main #bench-cards .bx-wires path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#main #bench-cards .bx-wires path.q{stroke:var(--ink);stroke-width:2;opacity:.7}
+#main #bench-cards .bx-wires path.hub{stroke:var(--orange);stroke-width:3;opacity:1}
+#main #bench-cards .bx-wires path.bm{stroke:var(--c,var(--line));stroke-width:1.6;stroke-dasharray:5 6;opacity:.8}
+@media(max-width:899px){
+ #main #bench-cards .bx-flow{display:flex;flex-direction:column;align-items:stretch;gap:34px}
+ #main #bench-cards .bx-hub{position:relative}
+ #main #bench-cards .bx-hub::before,#main #bench-cards .bx-hub::after{content:'';position:absolute;left:50%;width:2px;height:34px;margin-left:-1px;background:var(--orange)}
+ #main #bench-cards .bx-hub::before{bottom:100%;background:var(--ink);opacity:.6}
+ #main #bench-cards .bx-hub::after{top:100%}
+ #main #bench-cards .bx-wires{display:none}
+ #main #bench-cards .bx-informed{margin:44px 0 16px}
+ #main #bench-cards .bx-cards{grid-template-columns:1fr;gap:12px}
+ #main #bench-cards .bx-q-text{font-size:19px}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&display=swap" rel="stylesheet">
 </head>
@@ -515,16 +557,15 @@ html[data-display=phosphor] #main #web-tools .wt-title{color:var(--ink)}
 </div>
 <div class="bx-tasks br-requests" id="bx-tasks" aria-label="Example web tasks"></div>
 <div class="bx-opt" id="bx-opt" role="radiogroup" aria-label="Optimize for"><span class="bx-opt-label">Optimize for</span><button type="button" role="radio" data-opt="balanced" aria-checked="false">Balanced</button><button type="button" role="radio" data-opt="depth" aria-checked="true">Accuracy</button><button type="button" role="radio" data-opt="cost" aria-checked="false">Cost</button><button type="button" role="radio" data-opt="latency" aria-checked="false">Latency</button></div>
-<div class="bx-stage" id="bx-stage">
+<div class="bx-stage bx-v4" id="bx-stage">
 <svg class="bx-wires" id="bx-wires" aria-hidden="true"></svg>
-<div class="bx-cards" id="bx-cards" aria-live="polite"></div>
+<div class="bx-flow">
+<div class="bx-query" id="bx-query"><span class="bx-q-label">Your agent asks</span><p class="bx-q-text" id="bx-text"></p><span class="bx-q-task" id="bx-task"></span></div>
 <div class="br-hub bx-hub" id="bx-hub"><span class="wordmark" aria-label="WebRouter"><span class="brand-icon" aria-hidden="true"></span>webrouter</span></div>
-<div class="br-router bx-router" id="bx-router">
-<div class="br-router-body">
-<div class="br-req"><span class="br-req-task" id="bx-task"></span><p class="br-req-text" id="bx-text"></p></div>
-<div class="br-decision"><span class="br-label">ROUTED TO</span><div class="br-pick" id="bx-pick"></div><p class="br-why" id="bx-why"></p></div>
+<div class="bx-tools" id="bx-tools" aria-live="polite"></div>
 </div>
-</div>
+<div class="bx-informed"><span>Routing informed by these benchmarks</span></div>
+<div class="bx-cards" id="bx-cards"></div>
 </div>
 
 </section>
@@ -645,28 +686,31 @@ const NAMES={nimble:'Nimble',exa:'Exa',tavily:'Tavily',parallel:'Parallel',brave
 const EX=[
  {tab:'Pricing page',query:'Acme Robotics pricing',cols:[
   {t:'exa',res:[{u:'acmerobotics.com › blog › new-plans',h:'Acme Robotics introduces new plans',s:'“Plans start at $49/mo” for small teams.'}]},
-  {t:'firecrawl',res:[{u:'acmerobotics.com › pricing',h:'Pricing | Acme Robotics',s:'Starter · $49/mo. Team · $199/mo.'}]},
-  {t:'nimble',res:[{u:'acmerobotics.com › pricing',h:'Pricing | Acme Robotics',s:'Starter · $49/mo. Team · $199/mo. Enterprise · custom.'},{u:'acmerobotics.com › pricing · earlier versions',h:'Team plan went up from $149/mo in October',s:'Found by comparing past versions of the page.',x:1}]}]},
+  {t:'firecrawl',res:[{u:'acmerobotics.com › pricing',h:'Pricing | Acme Robotics',s:'Starter · $49/mo. Team · $199/mo.'},{u:'acmerobotics.com › pricing › compare',h:'Compare plans',s:'Feature table for Starter and Team.'}]},
+  {t:'nimble',res:[{u:'acmerobotics.com › pricing',h:'Pricing | Acme Robotics',s:'Starter · $49/mo. Team · $199/mo.'},{u:'acmerobotics.com › enterprise',h:'Enterprise · custom pricing',s:'Volume discounts and SSO, quoted on request.',x:1},{u:'acmerobotics.com › pricing · earlier versions',h:'Team plan went up from $149/mo in October',s:'Found by comparing past versions of the page.',x:1}]}]},
  {tab:'Breaking news',query:'Acme Robotics news today',cols:[
-  {t:'brave',res:[{u:'roboticsdaily.news › funding',h:'Acme Robotics announces Series C',s:'The round will fund a second factory.'},{u:'automationweekly.fm › episodes',h:'Interview with Acme Robotics’ CEO',s:'On hiring, supply chains and the year ahead.'}]},
+  {t:'brave',res:[{u:'roboticsdaily.news › funding',h:'Acme Robotics announces Series C',s:'The round will fund a second factory.'}]},
   {t:'tavily',res:[{u:'acmerobotics.com › news › recall',h:'Recall notice',s:'Acme Robotics is recalling some home units.'},{u:'roboticsdaily.news › funding',h:'Acme Robotics announces Series C',s:'The round will fund a second factory.'}]},
-  {t:'parallel',res:[{u:'acmerobotics.com › news › recall',h:'Recall notice',s:'Acme Robotics is recalling some home units.'},{u:'acmerobotics.com › support › recall',h:'Affected models: R2, R4',s:'Serial ranges and replacement steps for each model.',x:1},{u:'roboticsdaily.news › funding',h:'Acme Robotics announces Series C',s:'The round will fund a second factory.'}]}]},
+  {t:'parallel',res:[{u:'acmerobotics.com › news › recall',h:'Recall notice',s:'Acme Robotics is recalling some home units.'},{u:'acmerobotics.com › support › recall',h:'Affected models: R2, R4',s:'Serial ranges and replacement steps per model.',x:1},{u:'roboticsdaily.news › funding',h:'Acme Robotics announces Series C',s:'The round will fund a second factory.'}]}]},
  {tab:'Reseller list',query:'Every Acme Robotics reseller in Europe',cols:[
-  {t:'linkup',res:[{u:'acmerobotics.com › partners',h:'Partner program | Acme Robotics',s:'Become an authorised Acme reseller.'},{u:'acmerobotics.com › partners › europe',h:'3 reseller pages',s:'Links to three regional reseller pages.'}]},
   {t:'browserbase',res:[{u:'acmerobotics.com › partners › locator',h:'18 resellers in 4 countries',s:'Read from the partner locator map.'}]},
-  {t:'firecrawl',res:[{u:'acmerobotics.com + 31 reseller sites',h:'46 resellers in 12 countries',s:'Crawled the locator and every reseller’s site.'},{h:'Address, phone and website for each',x:1},{h:'Duplicates removed and checked',x:1}]}]}
+  {t:'linkup',res:[{u:'acmerobotics.com › partners',h:'Partner program | Acme Robotics',s:'Become an authorised Acme reseller.'},{u:'acmerobotics.com › partners › europe',h:'3 reseller pages',s:'Links to three regional reseller pages.'}]},
+  {t:'firecrawl',res:[{u:'acmerobotics.com + 31 reseller sites',h:'46 resellers in 12 countries',s:'Crawled the locator and every reseller’s site.'},{u:'46 records',h:'Address, phone and website for each',s:'One row per reseller, ready to export.',x:1},{u:'46 records',h:'Duplicates removed and checked',s:'Merged listings that point to the same shop.',x:1}]}]}
 ];
+const LS={"nimble":0.82,"exa":0.93,"tavily":1.126,"brave":1.144,"parallel":0.88,"linkup":1.2,"firecrawl":1.29,"browserbase":1.65};
 const tabs=document.getElementById('wt-tabs'),q=document.getElementById('wt-query'),cols=document.getElementById('wt-cols');
 const DUR=8500;let cur=-1,auto=!reduce,timer=null;
 EX.forEach((e,i)=>{const b=document.createElement('button');b.type='button';b.className='wt-tab';b.setAttribute('role','tab');b.setAttribute('aria-selected','false');
  b.innerHTML=`${e.tab}<i></i>`;b.style.setProperty('--dur',DUR+'ms');
  b.addEventListener('click',()=>{auto=false;clearTimeout(timer);go(i);});tabs.append(b);});
-function card(c){return `<article class="wt-card wt-serp"><div class="wt-card-head"><img src="assets/vendors/${c.t}.png" alt="${NAMES[c.t]}"></div><ol class="wt-res">${c.res.map(r=>`<li${r.x?' class="extra"':''}>${r.u?`<span class="wt-url">${r.u}</span>`:''}<span class="wt-title">${r.h}</span>${r.s?`<span class="wt-snip">${r.s}</span>`:''}</li>`).join('')}</ol></article>`;}
+function card(c){return `<article class="wt-card wt-serp"><div class="wt-card-head"><img src="assets/vendors/${c.t}.png" alt="${NAMES[c.t]}" style="--s:${LS[c.t]||1}"></div><ol class="wt-res">${c.res.map(r=>`<li${r.x?' class="extra"':''}>${r.u?`<span class="wt-url">${r.u}</span>`:''}<span class="wt-title">${r.h}</span>${r.s?`<span class="wt-snip">${r.s}</span>`:''}</li>`).join('')}</ol></article>`;}
 function render(i){const e=EX[i];q.innerHTML=`<span class="wt-q-label">Your agent asks</span><span class="wt-q-text">“${e.query}”</span>`;cols.innerHTML='<div class="wt-th" aria-hidden="true"><span>Web tool</span><span>Results it returns</span></div>'+e.cols.map(card).join('');}
 function go(i){if(i===cur)return;cur=i;
  [...tabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',String(j===i));const bar=b.querySelector('i');bar.classList.remove('run');if(j===i&&auto){void bar.offsetWidth;bar.classList.add('run');}});
  if(reduce){render(i);}else{cols.classList.add('fade');setTimeout(()=>{render(i);cols.classList.remove('fade');},220);}
  clearTimeout(timer);if(auto)timer=setTimeout(()=>go((cur+1)%EX.length),DUR);}
+function lockHeight(){cols.style.minHeight='';q.style.minHeight='';let h=0,qh=0;EX.forEach((_,i)=>{render(i);h=Math.max(h,cols.offsetHeight);qh=Math.max(qh,q.offsetHeight);});cols.style.minHeight=h+'px';q.style.minHeight=qh+'px';render(Math.max(cur,0));}
+lockHeight();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(lockHeight,150);});
 render(0);cur=-1;go(0);
 })();
 </script>
@@ -737,17 +781,17 @@ const W=window.WR_BENCH,root=document.getElementById('bench-cards');if(!W||!root
 const {byId,CATS,NAMES}=W;const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FLOOR=10; // cost/latency picks must be within this many points of the best score
+const LS={"nimble":0.758,"exa":1.146,"tavily":1.126,"you":0.927,"brave":1.144,"parallel":0.946,"perplexity":1.008,"linkup":1.019,"webiq":1.15,"keenable":0.885,"deepseek":0.947,"firecrawl":0.99,"oxylabs":0.901,"bright-data":0.972,"browserbase":1.029,"skyvern":1.0,"anchor":0.862,"hyperbrowser":0.796,"jina":1.15,"browser-use":0.786,"kernel":1.094,"steel":0.982};
 const REQ=[
- {text:'Find Q3 revenue guidance for a public SaaS company',cat:'search',task:'Web search · Finance',ids:['s-fin','s-news','s-company']},
- {text:'Extract pricing from product pages',cat:'extract',task:'Extract · Product pages',ids:['e-product','e-spa','e-protected']},
- {text:'Book the cheapest flight under $400',cat:'browse',task:'Browse · Booking',ids:['b-booking','b-filter','b-checkout']},
- {text:'Write a due-diligence brief on a private company',cat:'research',task:'Deep research · Due diligence',ids:['r-dd','r-cite','s-company']},
- {text:'Build a list of 500 dental clinics with phone numbers',cat:'dataset',task:'Dataset · Local businesses',ids:['d-locations','d-enrich','s-local']}
+ {label:'Financial data',text:'Find Q3 revenue guidance for a public SaaS company',cat:'search',task:'Web search · Finance',ids:['s-fin','s-news','s-company']},
+ {label:'Product pricing',text:'Extract pricing from product pages',cat:'extract',task:'Extract · Product pages',ids:['e-product','e-spa','e-protected']},
+ {label:'Flight booking',text:'Book the cheapest flight under $400',cat:'browse',task:'Browse · Booking',ids:['b-booking','b-filter','b-checkout']},
+ {label:'Due diligence',text:'Write a due-diligence brief on a private company',cat:'research',task:'Deep research · Due diligence',ids:['r-dd','r-cite','s-company']},
+ {label:'Local business list',text:'Build a list of 500 dental clinics with phone numbers',cat:'dataset',task:'Dataset · Local businesses',ids:['d-locations','d-enrich','s-local']}
 ];
-const tasks=$('bx-tasks'),opts=$('bx-opt'),cards=$('bx-cards'),stage=$('bx-stage'),svg=$('bx-wires'),hub=$('bx-hub'),router=$('bx-router');
+const tasks=$('bx-tasks'),opts=$('bx-opt'),cards=$('bx-cards'),stage=$('bx-stage'),svg=$('bx-wires'),hub=$('bx-hub'),query=$('bx-query'),tools=$('bx-tools');
 const DUR=8500;let cur=-1,auto=!reduce,timer=null,opt='depth';
 const fmtLat=v=>v<10?v.toFixed(1)+'s':Math.round(v)+'s';
-// order a list of {score,lat,cost} entries for the chosen priority; returns [ordered, eligibleSet]
 function rank(list,key){const top=Math.max(...list.map(x=>x[key.score]));
  const ok=x=>x[key.score]>=top-FLOOR;
  let ordered;
@@ -756,51 +800,52 @@ function rank(list,key){const top=Math.max(...list.map(x=>x[key.score]));
   ordered=[...list.filter(ok).sort((a,b)=>a[k]-b[k]),...list.filter(x=>!ok(x)).sort((a,b)=>b[key.score]-a[key.score])];}
  else{const rng=k=>{const v=list.map(x=>x[k]);const lo=Math.min(...v),hi=Math.max(...v);return x=>hi>lo?(x[k]-lo)/(hi-lo):1;};const S=rng(key.score),Cn=rng(key.cost),L=rng(key.lat);const blend=x=>.6*S(x)+.2*(1-Cn(x))+.2*(1-L(x));ordered=list.slice().sort((a,b)=>blend(b)-blend(a));}
  return [ordered,new Set(list.filter(ok))];}
-// aggregate each tool across the task's benchmarks (same maths as the shared data's bestFor)
 function aggregate(ids){const agg={};ids.forEach(id=>byId[id].rows.forEach(r=>{const a=agg[r.v]=agg[r.v]||{s:0,n:0,lat:0,cost:0};a.s+=r.score;a.n++;a.lat+=r.lat;a.cost+=r.cost;}));
- return Object.entries(agg).map(([v,a])=>({v,avg:a.s/a.n,lat:a.lat/a.n,cost:a.cost/a.n,val:a.s/a.n*(.75+.25*a.n/ids.length)}));}
-REQ.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.textContent=r.text;const bar=document.createElement('i');bar.className='br-prog';bar.setAttribute('aria-hidden','true');b.append(bar);b.style.setProperty('--dur',DUR+'ms');b.setAttribute('aria-pressed','false');
+ return Object.entries(agg).map(([v,a])=>({v,avg:a.s/a.n,lat:a.lat/a.n,cost:a.cost/a.n}));}
+REQ.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.textContent=r.label;const bar=document.createElement('i');bar.className='br-prog';bar.setAttribute('aria-hidden','true');b.append(bar);b.style.setProperty('--dur',DUR+'ms');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',()=>{auto=false;clearTimeout(timer);show(i);});tasks.append(b);});
 opts.querySelectorAll('[data-opt]').forEach(b=>b.addEventListener('click',()=>{opt=b.dataset.opt;
  opts.querySelectorAll('[data-opt]').forEach(x=>x.setAttribute('aria-checked',String(x===b)));
  auto=false;clearTimeout(timer);[...tasks.querySelectorAll('.br-prog')].forEach(x=>x.classList.remove('run'));render(REQ[cur]);}));
 function card(b){const C=CATS[b.cat],lo=C.lo-10,hi=C.hi+2;
- const [rows,ok]=rank(b.rows,{score:'score',lat:'lat',cost:'cost'});
+ const [rows]=rank(b.rows,{score:'score',lat:'lat',cost:'cost'});
  const m=opt==='cost'?'cost':opt==='latency'?'lat':opt==='balanced'?'bal':'score';
  if(m==='bal'){const n=k=>{const v=rows.map(x=>x[k]);const a=Math.min(...v),z=Math.max(...v);return x=>z>a?(x[k]-a)/(z-a):1;};const S=n('score'),Cc=n('cost'),L=n('lat');rows.forEach(r=>r.bal=Math.round(100*(.6*S(r)+.2*(1-Cc(r))+.2*(1-L(r)))));}
  const vals=rows.map(r=>r[m]),best=Math.min(...vals);
- // bar length = how good the tool is on the shown metric (longer is better)
  const w=r=>m==='score'?Math.max(4,(r.score-lo)/(hi-lo)*100):m==='bal'?Math.max(4,r.bal):Math.max(6,best/r[m]*100);
  const txt=r=>m==='score'?r.score+'%':m==='bal'?r.bal+'/100':m==='lat'?fmtLat(r.lat):C.costFmt(r.cost);
- const sub=m==='cost'?`Ranked by cost · ${C.costU.replace('$ / ','$ per ')}`:m==='lat'?'Ranked by p50 latency':m==='bal'?'Aggregate score':`Ranked by ${b.metric.toLowerCase()}`;
  const body=rows.slice(0,4).map((r,i)=>`<div class="bx-row${i?'':' best'}${i>1?' fade'+i:''}"><span class="bx-name">${NAMES[r.v]}</span><span class="bx-bar"><i style="width:${w(r)}%"></i></span><span class="bx-val">${txt(r)}</span></div>`).join('');
  const col=m==='cost'?'Cost':m==='lat'?'Latency':m==='bal'?'Score':'Accuracy';
  return `<article class="bx-card" style="--c:var(--c-${b.cat})"><div class="bx-card-head"><h3>Benchmark: ${b.short} <span>(${C.label})</span></h3></div><div class="bx-row bx-colhead"><span></span><span></span><span class="bx-val">${col}</span></div><div class="bx-chart">${body}</div></article>`;}
 const NS='http://www.w3.org/2000/svg';
-function layout(){const s=stage.getBoundingClientRect(),hb=hub.getBoundingClientRect(),rb=router.getBoundingClientRect();
+function path(d,cls,c){const p=document.createElementNS(NS,'path');p.setAttribute('d',d);if(cls)p.setAttribute('class',cls);if(c)p.style.setProperty('--c',c);svg.append(p);}
+function layout(){const s=stage.getBoundingClientRect(),hb=hub.getBoundingClientRect(),qb=query.getBoundingClientRect(),win=tools.querySelector('.win');
  svg.setAttribute('viewBox',`0 0 ${s.width} ${s.height}`);svg.replaceChildren();
- const cs=[...cards.children];if(!cs.length)return;const horiz=cs[0].getBoundingClientRect().right<hb.left;
- if(horiz){const hy=hb.top-s.top+hb.height/2,hl=hb.left-s.left;
-  cs.forEach(c=>{const r=c.getBoundingClientRect();const x=r.right-s.left,y=r.top-s.top+r.height/2,dx=(hl-x)*.55;
-   const p=document.createElementNS(NS,'path');p.style.setProperty('--c',getComputedStyle(c).getPropertyValue('--c'));
-   p.setAttribute('d',`M${x} ${y}C${x+dx} ${y} ${hl-dx} ${hy} ${hl} ${hy}`);svg.append(p);});
-  const p=document.createElementNS(NS,'path');p.classList.add('hub');const ry=rb.top-s.top+rb.height/2,x0=hb.right-s.left,x1=rb.left-s.left,mx=(x0+x1)/2;
-  p.setAttribute('d',`M${x0} ${hy}C${mx} ${hy} ${mx} ${ry} ${x1} ${ry}`);svg.append(p);return;}
- const hx=hb.left-s.left+hb.width/2,ht=hb.top-s.top;
- cs.forEach(c=>{const r=c.getBoundingClientRect();const x=r.left-s.left+r.width/2,y=r.bottom-s.top,h=ht-y,tx=hx+(x-hx)*.12;
-  const p=document.createElementNS(NS,'path');p.style.setProperty('--c',getComputedStyle(c).getPropertyValue('--c'));
-  p.setAttribute('d',`M${x} ${y}C${x} ${y+h*.6} ${tx} ${ht-h*.5} ${tx} ${ht}`);svg.append(p);});
- const p=document.createElementNS(NS,'path');p.classList.add('hub');p.setAttribute('d',`M${hx} ${hb.bottom-s.top}L${hx} ${rb.top-s.top}`);svg.append(p);}
+ if(!win||qb.right>hb.left)return; // stacked layout: no wires
+ const X=v=>v-s.left,Y=v=>v-s.top,wb=win.getBoundingClientRect();
+ const hy=Y(hb.top+hb.height/2),qy=Y(qb.top+qb.height/2),qx=X(qb.right),hl=X(hb.left),hr=X(hb.right),wl=X(wb.left),wy=Y(wb.top+wb.height/2);
+ const m1=(qx+hl)/2,m2=(hr+wl)/2;
+ path(`M${qx} ${qy}C${m1} ${qy} ${m1} ${hy} ${hl-6} ${hy}`,'q');
+ path(`M${hl-14} ${hy-6}L${hl-5} ${hy}L${hl-14} ${hy+6}`,'q head');
+ path(`M${hr} ${hy}C${m2} ${hy} ${m2} ${wy} ${wl-6} ${wy}`,'hub');
+ path(`M${wl-15} ${wy-7}L${wl-5} ${wy}L${wl-15} ${wy+7}`,'hub head');
+ const hx=X(hb.left+hb.width/2),hbt=Y(hb.bottom),jy=Y(stage.querySelector('.bx-flow').getBoundingClientRect().bottom)+26;
+ [...cards.children].forEach(c=>{const r=c.getBoundingClientRect();const x=X(r.left+r.width/2),y=Y(r.top),h=y-hbt;
+  path(`M${x} ${y}C${x} ${jy} ${hx} ${y} ${hx} ${jy}L${hx} ${hbt}`,'bm',getComputedStyle(c).getPropertyValue('--c'));});}
 const WHY={depth:'Highest accuracy across 3 benchmarks',balanced:'Best balance of accuracy, cost and latency',cost:`Cheapest within ${FLOOR} pts of the most accurate`,latency:`Fastest within ${FLOOR} pts of the most accurate`};
-function render(r){cards.innerHTML=r.ids.map(id=>card(byId[id])).join('');
- const C=CATS[r.cat];const [ranked]=rank(aggregate(r.ids.filter(id=>byId[id].cat===r.cat)),{score:'avg',lat:'lat',cost:'cost',bal:'val'});const pick=ranked[0],alt=ranked[1];
+function render(r){const C=CATS[r.cat];cards.innerHTML=r.ids.map(id=>card(byId[id])).join('');
+ const [ranked]=rank(aggregate(r.ids.filter(id=>byId[id].cat===r.cat)),{score:'avg',lat:'lat',cost:'cost'});
+ const val=x=>opt==='cost'?C.costFmt(x.cost):opt==='latency'?fmtLat(x.lat):x.avg.toFixed(1)+'%';
  $('bx-text').textContent='“'+r.text+'”';const t=$('bx-task');t.style.setProperty('--c',`var(--c-${r.cat})`);t.innerHTML=`<i></i>${r.task}`;
- $('bx-pick').innerHTML=`<img src="assets/vendors/${pick.v}.png" alt="${NAMES[pick.v]}"><span>${pick.avg.toFixed(1)}%</span>`;
- $('bx-why').innerHTML=`<b>${WHY[opt]}</b><br>Fallback: <b>${NAMES[alt.v]}</b>`;
+ const pick=ranked[0],alt=ranked[1];
+ const order=[3,1,0,2,4].filter(i=>ranked[i]);
+ tools.innerHTML=order.map(i=>{const x=ranked[i];const logo=`<img src="assets/vendors/${x.v}.png" alt="${NAMES[x.v]}" style="--s:${LS[x.v]||1}">`;
+  if(i===0)return `<div class="bx-tool win"><span class="br-label">ROUTED TO</span><div class="br-pick">${logo}<span>${val(x)}</span></div><p class="br-why"><b>${WHY[opt]}</b><br>Fallback: <b>${alt?NAMES[alt.v]:'—'}</b></p></div>`;
+  return `<div class="bx-tool ${i>2?'f2':'f1'}">${logo}<span class="bx-tool-val">${val(x)}</span></div>`;}).join('');
  hub.style.setProperty('--c',`var(--c-${r.cat})`);layout();}
 function show(i){const first=cur<0;cur=i;
  [...tasks.children].forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===i));const bar=b.querySelector('.br-prog');bar.classList.remove('run');if(j===i&&auto){void bar.offsetWidth;bar.classList.add('run');}});
- if(first||reduce)render(REQ[i]);else{cards.classList.add('fade');setTimeout(()=>{render(REQ[i]);cards.classList.remove('fade');},220);}
+ if(first||reduce)render(REQ[i]);else{stage.classList.add('fade');setTimeout(()=>{render(REQ[i]);stage.classList.remove('fade');},220);}
  clearTimeout(timer);if(auto)timer=setTimeout(()=>show((cur+1)%REQ.length),DUR);}
 new ResizeObserver(layout).observe(stage);window.addEventListener('load',layout);
 show(0);
