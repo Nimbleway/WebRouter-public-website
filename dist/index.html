@@ -425,7 +425,6 @@ body>footer.footer{padding:24px 16px}
 #main #web-tools .wt-url{font:11.5px var(--mono);color:var(--muted2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #main #web-tools .wt-title{font:600 16px/1.3 var(--sans);color:#1f4a8a;letter-spacing:-.2px}
 #main #web-tools .wt-snip{font:13.5px/1.45 var(--sans);color:var(--muted2)}
-#main #web-tools li.extra .wt-title::before{content:'+ ';color:var(--ink);font-weight:bold}
 #main #web-tools .wt-th{grid-template-columns:170px minmax(0,1fr)}
 html[data-display=phosphor] #main #web-tools .wt-title{color:var(--ink)}
 @media(max-width:640px){#main #web-tools .wt-card,#main #web-tools .wt-th{grid-template-columns:96px minmax(0,1fr)}#main #web-tools .wt-card-head{padding:14px 10px}#main #web-tools .wt-card-head img{max-width:76px;height:auto;max-height:18px}#main #web-tools .wt-res{padding:2px 12px}#main #web-tools .wt-title{font-size:14.5px}#main #web-tools .wt-snip{font-size:12.5px}#main #web-tools .wt-q-text{font-size:20px}}
@@ -706,17 +705,17 @@ const NAMES={nimble:'Nimble',exa:'Exa',tavily:'Tavily',parallel:'Parallel',brave
 // each line: [text, state] where state is '' (plain), 'hit' (useful extra) or 'miss' (not returned)
 const EX=[
  {tab:'Pricing page',query:'Acme Robotics pricing',cols:[
-  {t:'exa',res:[{u:'acmerobotics.com › blog › new-plans',h:'Acme Robotics introduces new plans',s:'“Plans start at $49/mo” for small teams.'}]},
-  {t:'firecrawl',res:[{u:'acmerobotics.com › pricing',h:'Pricing | Acme Robotics',s:'Starter · $49/mo. Team · $199/mo.'},{u:'acmerobotics.com › pricing › compare',h:'Compare plans',s:'Feature table for Starter and Team.'}]},
-  {t:'nimble',res:[{u:'acmerobotics.com › pricing',h:'Pricing | Acme Robotics',s:'Starter · $49/mo. Team · $199/mo.'},{u:'acmerobotics.com › enterprise',h:'Enterprise · custom pricing',s:'Volume discounts and SSO, quoted on request.',x:1},{u:'acmerobotics.com › pricing · earlier versions',h:'Team plan went up from $149/mo in October',s:'Found by comparing past versions of the page.',x:1}]}]},
+  {t:'exa',res:[{h:'Acme Robotics introduces new plans',s:'“Plans start at $49/mo” for small teams.'},{h:'Acme Robotics review',s:'A third-party review from last year.'}]},
+  {t:'firecrawl',res:[{h:'Pricing | Acme Robotics',s:'Starter · $49/mo. Team · $199/mo.'},{h:'Compare plans',s:'Feature table for Starter and Team.'}]},
+  {t:'nimble',res:[{h:'Pricing | Acme Robotics',s:'Starter · $49/mo. Team · $199/mo. Enterprise · custom.'},{h:'Team plan went up from $149/mo in October',s:'Found by comparing past versions of the page.'}]}]},
  {tab:'Breaking news',query:'Acme Robotics news today',cols:[
-  {t:'brave',res:[{u:'roboticsdaily.news › funding',h:'Acme Robotics announces Series C',s:'The round will fund a second factory.'}]},
-  {t:'tavily',res:[{u:'acmerobotics.com › news › recall',h:'Recall notice',s:'Acme Robotics is recalling some home units.'},{u:'roboticsdaily.news › funding',h:'Acme Robotics announces Series C',s:'The round will fund a second factory.'}]},
-  {t:'parallel',res:[{u:'acmerobotics.com › news › recall',h:'Recall notice',s:'Acme Robotics is recalling some home units.'},{u:'acmerobotics.com › support › recall',h:'Affected models: R2, R4',s:'Serial ranges and replacement steps per model.',x:1},{u:'roboticsdaily.news › funding',h:'Acme Robotics announces Series C',s:'The round will fund a second factory.'}]}]},
+  {t:'brave',res:[{h:'Acme Robotics announces Series C',s:'The round will fund a second factory.'},{h:'Interview with Acme Robotics’ CEO',s:'On hiring, supply chains and the year ahead.'}]},
+  {t:'tavily',res:[{h:'Recall notice',s:'Acme Robotics is recalling some home units.'},{h:'Acme Robotics announces Series C',s:'The round will fund a second factory.'}]},
+  {t:'parallel',res:[{h:'Recall notice',s:'Acme Robotics is recalling some home units.'},{h:'Affected models: R2, R4',s:'Serial ranges and replacement steps per model.'}]}]},
  {tab:'Reseller list',query:'Every Acme Robotics reseller in Europe',cols:[
-  {t:'browserbase',res:[{u:'acmerobotics.com › partners › locator',h:'18 resellers in 4 countries',s:'Read from the partner locator map.'}]},
-  {t:'linkup',res:[{u:'acmerobotics.com › partners',h:'Partner program | Acme Robotics',s:'Become an authorised Acme reseller.'},{u:'acmerobotics.com › partners › europe',h:'3 reseller pages',s:'Links to three regional reseller pages.'}]},
-  {t:'firecrawl',res:[{u:'acmerobotics.com + 31 reseller sites',h:'46 resellers in 12 countries',s:'Crawled the locator and every reseller’s site.'},{u:'46 records',h:'Address, phone and website for each',s:'One row per reseller, ready to export.',x:1},{u:'46 records',h:'Duplicates removed and checked',s:'Merged listings that point to the same shop.',x:1}]}]}
+  {t:'browserbase',res:[{h:'Partner locator | Acme Robotics',s:'Map of authorised partners.'},{h:'18 resellers in 4 countries',s:'Read from the partner locator map.'}]},
+  {t:'linkup',res:[{h:'Partner program | Acme Robotics',s:'Become an authorised Acme reseller.'},{h:'3 reseller pages',s:'Links to three regional reseller pages.'}]},
+  {t:'firecrawl',res:[{h:'46 resellers in 12 countries',s:'Crawled the locator and every reseller’s site.'},{h:'Address, phone and website for each',s:'Duplicates removed and checked.'}]}]}
 ];
 const LS={"nimble":0.82,"exa":0.93,"tavily":1.126,"brave":1.144,"parallel":0.88,"linkup":1.2,"firecrawl":1.29,"browserbase":1.65};
 const tabs=document.getElementById('wt-tabs'),q=document.getElementById('wt-query'),cols=document.getElementById('wt-cols');
@@ -724,7 +723,7 @@ const DUR=8500;let cur=-1,auto=!reduce,timer=null;
 EX.forEach((e,i)=>{const b=document.createElement('button');b.type='button';b.className='wt-tab';b.setAttribute('role','tab');b.setAttribute('aria-selected','false');
  b.innerHTML=`${e.tab}<i></i>`;b.style.setProperty('--dur',DUR+'ms');
  b.addEventListener('click',()=>{auto=false;clearTimeout(timer);go(i);});tabs.append(b);});
-function card(c){return `<article class="wt-card wt-serp"><div class="wt-card-head"><img src="assets/vendors/${c.t}.png" alt="${NAMES[c.t]}" style="--s:${LS[c.t]||1}"></div><ol class="wt-res">${c.res.map(r=>`<li${r.x?' class="extra"':''}>${r.u?`<span class="wt-url">${r.u}</span>`:''}<span class="wt-title">${r.h}</span>${r.s?`<span class="wt-snip">${r.s}</span>`:''}</li>`).join('')}</ol></article>`;}
+function card(c){return `<article class="wt-card wt-serp"><div class="wt-card-head"><img src="assets/vendors/${c.t}.png" alt="${NAMES[c.t]}" style="--s:${LS[c.t]||1}"></div><ol class="wt-res">${c.res.map(r=>`<li${r.x?' class="extra"':''}><span class="wt-title">${r.h}</span>${r.s?`<span class="wt-snip">${r.s}</span>`:''}</li>`).join('')}</ol></article>`;}
 function render(i){const e=EX[i];q.innerHTML=`<span class="wt-q-label">Your agent asks</span><span class="wt-q-text">“${e.query}”</span>`;cols.innerHTML='<div class="wt-th" aria-hidden="true"><span>Web tool</span><span>Results it returns</span></div>'+e.cols.map(card).join('');}
 function go(i){if(i===cur)return;cur=i;
  [...tabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',String(j===i));const bar=b.querySelector('i');bar.classList.remove('run');if(j===i&&auto){void bar.offsetWidth;bar.classList.add('run');}});
