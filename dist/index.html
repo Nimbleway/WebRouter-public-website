@@ -561,11 +561,11 @@ const EX=[
  {tab:'Breaking news',query:'Acme Robotics news today',cols:[
   {m:'search',t:'brave',out:[['Series C announced',''],['CEO interview','']]},
   {m:'search',t:'tavily',out:[['Recall notice',''],['Series C announced','']]},
-  {m:'search',t:'nimble',out:[['Recall notice',''],['Affected models: R2, R4','hit'],['Series C announced','']]}]},
+  {m:'search',t:'parallel',out:[['Recall notice',''],['Affected models: R2, R4','hit'],['Series C announced','']]}]},
  {tab:'Reseller list',query:'Every Acme Robotics reseller in Europe',cols:[
   {m:'search',t:'linkup',out:[['acme.com/partners',''],['3 reseller pages','']]},
   {m:'browse',t:'browserbase',out:[['18 resellers · 4 countries','']]},
-  {m:'search',t:'nimble',out:[['46 resellers · 12 countries',''],['Address, phone, site','hit'],['Deduped + verified','hit']]}]}
+  {m:'search',t:'firecrawl',out:[['46 resellers · 12 countries',''],['Address, phone, site','hit'],['Deduped + verified','hit']]}]}
 ];
 const tabs=document.getElementById('wt-tabs'),q=document.getElementById('wt-query'),cols=document.getElementById('wt-cols');
 const DUR=8500;let cur=-1,auto=!reduce,timer=null;
