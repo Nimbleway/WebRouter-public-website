@@ -2,7 +2,7 @@
 // Posts a Managed WebRouter access request to Slack through an incoming webhook.
 // Needs SLACK_WEBHOOK_URL (from the "WebRouter Access Requests" Slack app) in the Vercel project env.
 
-const MENTIONS = '<@U0BFZ9T2YF3> <@U0C0762589E>'; // Yaniv, Idan
+const MENTIONS = '<@U0BFZ9T2YF3> <@U0C0762589E> <@U09304FJBTQ> <@U0A026HT8E6>'; // Yaniv, Idan, Rob, Charlie
 const clean = (v, max = 300) =>
   String(v ?? '').trim().slice(0, max).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
