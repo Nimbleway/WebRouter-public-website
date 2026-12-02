@@ -661,8 +661,6 @@ a.oa-mi{text-decoration:none;box-sizing:border-box}
 <div class="br-hub bx-hub" id="bx-hub"><span class="wordmark" aria-label="WebRouter"><span class="brand-icon" aria-hidden="true"></span>webrouter</span></div>
 <div class="bx-tools" id="bx-tools" aria-live="polite"></div>
 </div>
-<div class="bx-informed"><span>Routing informed by these benchmarks</span></div>
-<div class="bx-cards" id="bx-cards"></div>
 </div>
 
 </section>
@@ -946,8 +944,8 @@ function layout(){const s=stage.getBoundingClientRect(),hb=hub.getBoundingClient
  path(`M${hr} ${hy}C${m2} ${hy} ${m2} ${wy} ${wl-6} ${wy}`,'hub');
  path(`M${wl-15} ${wy-7}L${wl-5} ${wy}L${wl-15} ${wy+7}`,'hub head');
 }
-const WHY={depth:'Highest accuracy across relevant benchmarks',balanced:'Best balance of accuracy, cost and latency',cost:`Cheapest within ${FLOOR} pts of the most accurate`,latency:`Fastest within ${FLOOR} pts of the most accurate`};
-function render(r){const C=CATS[r.cat];cards.innerHTML=r.ids.map(id=>card(byId[id])).join('');
+const WHY={depth:'Highest accuracy across relevant benchmarks',balanced:'Best balance of accuracy, cost and latency',cost:'Cheapest across relevant benchmarks',latency:'Fastest across relevant benchmarks'};
+function render(r){const C=CATS[r.cat];if(cards)cards.innerHTML=r.ids.map(id=>card(byId[id])).join('');
  const [ranked]=rank(aggregate(r.ids.filter(id=>byId[id].cat===r.cat)),{score:'avg',lat:'lat',cost:'cost'});
  const val=x=>opt==='cost'?C.costFmt(x.cost):opt==='latency'?fmtLat(x.lat):x.avg.toFixed(1)+'%';
  $('bx-text').textContent='“'+r.text+'”';
