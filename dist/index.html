@@ -633,6 +633,16 @@ a.oa-mi{text-decoration:none;box-sizing:border-box}
 @media(min-width:900px) and (max-width:1120px){#main .hero-grid{grid-template-columns:52% 48%}#main .hero-h1{font-size:33px;letter-spacing:-1.6px}}
 @media(max-width:899px){#main .hero-h1{font-size:min(27.75px,6.4vw);letter-spacing:-1.2px}}
 @media(min-width:641px) and (max-width:899px){#main .hero-h1{font-size:2.85vw;letter-spacing:-1px}}
+
+/* compact Onboard pill docks where the theme switch is (2026-12-02) */
+.oa-float .onboard-agent.oa-compact .oa-logos,.oa-float .onboard-agent.oa-compact .oa-divider{display:none}
+html .oa-float.docked{transform:translateY(calc(-50% - 8px))}
+html .oa-float.docked.show{transform:translateY(-50%)}
+.oa-float.docked .onboard-agent.oa-compact{min-height:36px;padding:4px 10px 4px 12px;gap:8px;font-size:10px;box-shadow:none;background:var(--panel)}
+.oa-float.docked .onboard-agent.oa-compact:hover{box-shadow:3px 3px 0 var(--orange)}
+.oa-float.docked .oa-menu{left:auto;right:-1px}
+html.oa-docked .nav .display-control{visibility:hidden}
+.oa-float.docked .onboard-agent.oa-compact .oa-left svg{display:none}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&display=swap" rel="stylesheet">
 </head>
@@ -828,10 +838,18 @@ form.addEventListener('submit',e=>{e.preventDefault();
 <script>(()=>{'use strict';
 const src=document.querySelector('.hero .onboard-agent');if(!src)return;
 const wrap=document.createElement('div');wrap.className='oa-float';wrap.setAttribute('aria-hidden','true');
-const pill=src.cloneNode(true);pill.setAttribute('tabindex','-1');wrap.append(pill);document.body.append(wrap);
+const pill=src.cloneNode(true);pill.setAttribute('tabindex','-1');pill.classList.add('oa-compact');pill.setAttribute('aria-label','Onboard agent');wrap.append(pill);document.body.append(wrap);
+// Short label for the compact version
+const lbl=[...pill.querySelector('.oa-left').childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(lbl)lbl.textContent='Onboard agent';
+const header=document.querySelector('body>header.shell'),nav=document.querySelector('.nav');
+// On wider screens the compact pill docks into the nav, where the Paper/Phosphor switch is.
+let docked=false;const dock=()=>{docked=innerWidth>720&&!!header&&!!nav;
+ if(docked){const h=header.getBoundingClientRect(),n=nav.getBoundingClientRect();wrap.style.top=Math.round(n.top+n.height/2)+'px';wrap.style.right=Math.round(innerWidth-h.right)+'px';wrap.style.left='auto';}
+ else{wrap.style.top=wrap.style.right=wrap.style.left='';}
+ wrap.classList.toggle('docked',docked);};
 const closing=document.querySelector('.closing');let heroGone=false,closingIn=false;
-const update=()=>{const on=heroGone&&!closingIn;wrap.classList.toggle('show',on);wrap.setAttribute('aria-hidden',String(!on));pill.setAttribute('tabindex',on?'0':'-1');};
-let ticking=false;const check=()=>{ticking=false;heroGone=src.getBoundingClientRect().bottom<0;closingIn=!!closing&&closing.getBoundingClientRect().top<innerHeight;update();};
+const update=()=>{const on=heroGone&&!closingIn;wrap.classList.toggle('show',on);wrap.setAttribute('aria-hidden',String(!on));pill.setAttribute('tabindex',on?'0':'-1');document.documentElement.classList.toggle('oa-docked',on&&docked);};
+let ticking=false;const check=()=>{ticking=false;dock();heroGone=src.getBoundingClientRect().bottom<0;closingIn=!!closing&&closing.getBoundingClientRect().top<innerHeight;update();};
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(check);}},{passive:true});addEventListener('resize',check);check();
 })();</script>
 <script>(()=>{'use strict';
