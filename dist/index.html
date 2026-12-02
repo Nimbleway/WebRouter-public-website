@@ -624,6 +624,7 @@ html{scroll-padding-top:110px}
 .hero .gh-cta:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--orange)}
 @media(max-width:640px){.hero .gh-cta{height:44px;padding:0 16px}}
 a.oa-mi{text-decoration:none;box-sizing:border-box}
+.oa-mi.oa-mi-web{color:var(--deep);font-size:10px}.oa-mi.oa-mi-web .oa-mi-ic{box-shadow:none;background:transparent}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&display=swap" rel="stylesheet">
 </head>
@@ -834,22 +835,32 @@ const COPY='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16
 // that opens the prompt in that agent (app deep link or web URL). Clicking also copies the prompt.
 const PROMPT='Read and follow https://docs.webrouter.net/agents.md';
 const E=encodeURIComponent;
-// [id, label, icon html, url (null = copy only), open in new tab]
+// [id, label, icon html, url, open in new tab, web fallback if the desktop app doesn't open]
 const ITEMS=[
  ['claude-code','Open in Claude Code','<img src="'+CDN+'6ad1e2789a17d5582a4134e7_claude-light.png" alt="">','claude://code/new?q='+E(PROMPT),false],
  ['codex','Open in Codex','<img src="'+CDN+'6a992e9c1d3584a85ff6700a_codex.png" alt="">','codex://threads/new?prompt='+E(PROMPT),false],
  ['cursor','Open in Cursor','<img src="'+CDN+'6ad1e278787e18df6ea38364_cursor-light.png" alt="">','cursor://anysphere.cursor-deeplink/prompt?text='+E(PROMPT),false],
- ['claude','Open in Claude','<img src="'+CDN+'6ad1e2789a17d5582a4134e7_claude-light.png" alt="">','https://claude.ai/new?q='+E(PROMPT),true],
- ['chatgpt','Open in ChatGPT','<img src="'+CDN+'6aaa6100475dc472d8bd9908_chatgpt-logo-png_seeklogo-465219%201.webp" alt="">','https://chatgpt.com/?q='+E(PROMPT),true],
+ ['claude','Open in Claude','<img src="'+CDN+'6ad1e2789a17d5582a4134e7_claude-light.png" alt="">','claude://claude.ai/new?q='+E(PROMPT),false,'https://claude.ai/new?q='+E(PROMPT)],
+ ['chatgpt','Open in ChatGPT','<img src="'+CDN+'6aaa6100475dc472d8bd9908_chatgpt-logo-png_seeklogo-465219%201.webp" alt="">','codex://new?prompt='+E(PROMPT),false,'https://chatgpt.com/?q='+E(PROMPT)],
  ['grok','Open in Grok','<span class="oa-mi-mono">GK</span>','https://grok.com/?q='+E(PROMPT),true]
 ];
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true;}catch(_){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}a.remove();return ok;}}
-function launch(item){const isLink=item.tagName==='A';
+// If a desktop-app link doesn't take focus away from the page, the app probably isn't installed:
+// offer the web version instead of closing the menu.
+function offerWeb(item){const web=item.dataset.web;let left=false;const away=()=>{left=true;};
+ window.addEventListener('blur',away,{once:true});document.addEventListener('visibilitychange',away,{once:true});
+ setTimeout(()=>{window.removeEventListener('blur',away);document.removeEventListener('visibilitychange',away);
+  if(left||document.hidden)return;const fb=document.createElement('a');fb.className='oa-mi oa-mi-web';fb.href=web;fb.target='_blank';fb.rel='noopener';fb.setAttribute('role','menuitem');
+  fb.innerHTML='<span class="oa-mi-ic"></span><span class="oa-mi-label">App didn’t open? Open on the web</span><span class="oa-mi-go" aria-hidden="true">↗</span>';
+  item.parentNode.querySelectorAll('.oa-mi-web').forEach(x=>x.remove());item.after(fb);fb.focus({preventScroll:true});},1500);}
+function launch(item){const isLink=item.tagName==='A',web=isLink&&item.dataset.web;
+ if(item.classList.contains('oa-mi-web')){setTimeout(closeAll,300);return;}
+ if(web)offerWeb(item);
  copyText(PROMPT).then(ok=>{const label=item.querySelector('.oa-mi-label'),orig=label.textContent;item.classList.add('copied');
   label.textContent=isLink?(ok?'Opening… prompt copied':'Opening…'):(ok?'Prompt copied':'Copy failed');
-  setTimeout(()=>{item.classList.remove('copied');label.textContent=orig;closeAll();},isLink?1400:1100);});}
+  setTimeout(()=>{item.classList.remove('copied');label.textContent=orig;if(!web||document.hidden||!document.hasFocus())closeAll();},isLink?1400:1100);});}
 function build(){const m=document.createElement('div');m.className='oa-menu';m.setAttribute('role','menu');
- m.innerHTML=ITEMS.map(([id,label,ic,url,newTab])=>`<a class="oa-mi" role="menuitem" data-target="${id}" href="${url}"${newTab?' target="_blank" rel="noopener"':''}><span class="oa-mi-ic">${ic}</span><span class="oa-mi-label">${label}</span><span class="oa-mi-go" aria-hidden="true">↗</span></a>`).join('')
+ m.innerHTML=ITEMS.map(([id,label,ic,url,newTab,web])=>`<a class="oa-mi" role="menuitem" data-target="${id}" href="${url}"${newTab?' target="_blank" rel="noopener"':''}${web?` data-web="${web}"`:''}><span class="oa-mi-ic">${ic}</span><span class="oa-mi-label">${label}</span><span class="oa-mi-go" aria-hidden="true">↗</span></a>`).join('')
   +'<div class="oa-menu-sep" role="separator"></div>'
   +`<button type="button" class="oa-mi" role="menuitem" data-target="copy"><span class="oa-mi-ic">${COPY}</span><span class="oa-mi-label">Copy prompt</span><span class="oa-mi-go" aria-hidden="true">↗</span></button>`;
  return m;}
