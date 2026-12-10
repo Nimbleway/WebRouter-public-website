@@ -1,2 +1,7 @@
 .vercel
 .env*
+
+# Astro build output and deps
+dist/
+node_modules/
+.astro/
