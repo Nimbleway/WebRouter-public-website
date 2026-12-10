@@ -1,0 +1,103 @@
+---
+// Shared shell for /blog pages. It reuses the homepage's own stylesheet (read from public/index.html at
+// build time) so the header, fonts and Paper/Phosphor theme match the rest of webrouter.net.
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath: string;
+}
+const { title, description = 'News, guides and engineering notes from the WebRouter team.', canonicalPath } = Astro.props;
+
+const home = fs.readFileSync(path.join(process.cwd(), 'public/index.html'), 'utf8');
+const siteCss = [...home.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+const canonical = new URL(canonicalPath, 'https://webrouter.net').toString();
+---
+<!doctype html>
+<html lang="en" data-display="paper">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#eeeadd" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="WebRouter" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content="https://webrouter.net/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500&display=swap" rel="stylesheet" />
+    <style is:inline set:html={siteCss}></style>
+    <style is:global>
+      .blog-main{width:min(760px,calc(100% - 48px));margin:0 auto;padding:64px 0 96px}
+      .blog-kicker{display:inline-block;font:bold 11px var(--mono);letter-spacing:.88px;text-transform:uppercase;color:var(--deep);margin:0 0 12px}
+      .blog-h1{font:bold 46px/1.1 var(--sans);letter-spacing:-1.8px;color:var(--ink);margin:0 0 14px}
+      .blog-lead{font:18px/1.55 var(--sans);color:var(--muted2);margin:0 0 40px}
+      .blog-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+      .blog-list li{border-bottom:1px solid var(--line)}
+      .blog-list a{display:block;padding:26px 0;text-decoration:none;color:var(--ink)}
+      .blog-list a:hover .blog-item-title{color:var(--orange)}
+      .blog-meta{font:12px var(--mono);letter-spacing:.4px;text-transform:uppercase;color:var(--muted2)}
+      .blog-item-title{display:block;font:bold 24px/1.25 var(--sans);letter-spacing:-.6px;margin:8px 0 8px;transition:color .15s}
+      .blog-item-sum{display:block;font:16px/1.55 var(--sans);color:var(--muted2)}
+      .blog-empty{border:1px dashed var(--line);background:var(--card);padding:28px;font:16px/1.55 var(--sans);color:var(--muted2)}
+      .blog-empty a,.post-body a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}
+      .blog-empty a:hover,.post-body a:hover{color:var(--deep)}
+      .post-back{display:inline-block;font:bold 11px var(--mono);letter-spacing:.8px;text-transform:uppercase;color:var(--muted2);text-decoration:none;margin-bottom:28px}
+      .post-back:hover{color:var(--orange)}
+      .post-head{border-bottom:1px solid var(--ink);padding-bottom:22px;margin-bottom:34px}
+      .post-head .blog-lead{margin-bottom:14px}
+      .post-draft{display:inline-block;margin-left:10px;padding:2px 6px;border:1px dashed var(--orange);color:var(--orange)}
+      .post-body{font:18px/1.7 var(--sans);color:var(--ink)}
+      .post-body h2{font:bold 28px/1.2 var(--sans);letter-spacing:-.7px;margin:44px 0 14px}
+      .post-body h3{font:bold 21px/1.3 var(--sans);letter-spacing:-.3px;margin:32px 0 10px}
+      .post-body p,.post-body ul,.post-body ol{margin:0 0 20px}
+      .post-body li{margin:0 0 8px}
+      .post-body img{max-width:100%;height:auto;border:1px solid var(--line)}
+      .post-body blockquote{margin:0 0 20px;padding:4px 0 4px 18px;border-left:3px solid var(--orange);color:var(--muted2)}
+      .post-body code{font:15px var(--mono);background:var(--card);border:1px solid var(--line);padding:1px 5px}
+      .post-body pre{background:var(--terminal);color:#eef3e4;padding:18px 20px;overflow:auto;border:0;margin:0 0 24px}
+      .post-body pre code{background:transparent;border:0;padding:0;color:inherit;font-size:14px}
+      .post-body table{width:100%;border-collapse:collapse;margin:0 0 24px;font-size:15px}
+      .post-body th,.post-body td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+      .post-body hr{border:0;border-top:1px dashed var(--line);margin:36px 0}
+      .nav .wr-nav-links a[aria-current=page]{color:var(--orange);border-bottom-color:currentColor}
+      @media(max-width:640px){.blog-main{padding:40px 0 72px}.blog-h1{font-size:34px;letter-spacing:-1.2px}.blog-item-title{font-size:20px}.post-body{font-size:17px}}
+    </style>
+  </head>
+  <body>
+    <header class="shell">
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/" class="wordmark" aria-label="WebRouter by Nimble, home"><span class="brand-icon" aria-hidden="true"></span><span class="wm-text">webrouter<span class="wm-by" aria-hidden="true">by Nimble</span></span></a>
+        <div class="nav-links wr-nav-links">
+          <a href="https://docs.webrouter.net/">Docs</a>
+          <a href="https://docs.webrouter.net/integrations/overview">Integrations</a>
+          <a href="https://webench.net/">Benchmarks</a>
+          <a href="/blog" aria-current="page">Blog</a>
+        </div>
+        <div class="display-control" aria-label="Display theme"><button type="button" data-display="paper" aria-pressed="true">PAPER</button><button type="button" data-display="phosphor" aria-pressed="false">PHOSPHOR</button></div>
+      </nav>
+    </header>
+    <main class="blog-main">
+      <slot />
+    </main>
+    <script is:inline>
+      document.querySelectorAll('.display-control [data-display]').forEach((b) =>
+        b.addEventListener('click', () => {
+          document.documentElement.dataset.display = b.dataset.display;
+          document.querySelectorAll('.display-control [data-display]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        }),
+      );
+    </script>
+  </body>
+</html>

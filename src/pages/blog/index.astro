@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+
+// Drafts show while editing locally (npm run dev) and are left out of the live site.
+const posts = (await getCollection('posts', (p) => import.meta.env.DEV || !p.data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+<BlogLayout title="Blog | WebRouter" canonicalPath="/blog">
+  <span class="blog-kicker">WebRouter blog</span>
+  <h1 class="blog-h1">Notes from the WebRouter team</h1>
+  <p class="blog-lead">Guides, benchmarks and engineering notes on giving agents the best of the web.</p>
+  {posts.length === 0 ? (
+    <p class="blog-empty">The first posts are on their way. In the meantime, everything you need to get started is in the <a href="https://docs.webrouter.net/">docs</a>.</p>
+  ) : (
+    <ul class="blog-list">
+      {posts.map((p) => (
+        <li>
+          <a href={`/blog/${p.id}`}>
+            <span class="blog-meta">{fmt(p.data.date)}{p.data.author && ` · ${p.data.author}`}{p.data.draft && <span class="post-draft">Draft</span>}</span>
+            <span class="blog-item-title">{p.data.title}</span>
+            {p.data.description && <span class="blog-item-sum">{p.data.description}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</BlogLayout>
