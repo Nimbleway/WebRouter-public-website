@@ -1,0 +1,112 @@
+---
+title: How DoorDash Cut LLM Search Costs by 98% with Decoupled Grounding
+description: $7.90 to $0.11 per 1,000 retail queries. DoorDash’s approach shows why the connection between an agent and the web deserves its own engineering layer.
+date: 2026-12-15
+author: WebRouter Research
+draft: false
+---
+*Architecture case study*
+
+DoorDash reports cutting search charges by more than 98% while maintaining comparable intent-classification accuracy in its evaluated marketplace workload. Its system, **Decoupled Search Grounding (DSG)**, separates retrieval from the reasoning model. [1]
+
+That separation creates an important opportunity for agent builders: improve how evidence reaches a model without rebuilding the application around a different model or search integration.
+
+This article analyzes DoorDash’s published work independently. The implementation and results belong to DoorDash’s DSG system. External search backends are labeled **Vendor 1, Vendor 2, and Vendor 3** throughout; the labels are identifiers, not rankings.
+
+## The problem: understanding what a shopper means
+
+DoorDash’s Query Intent Understanding (QIU) system uses catalog and web evidence to interpret ambiguous marketplace searches. [1] The engineering challenge extends beyond retrieving relevant pages. Evidence must help the application make a useful decision at an acceptable cost.
+
+For any agent performing this kind of work, grounding introduces several choices: where to search, when existing evidence is sufficient, how much context to retrieve, and what to do when a backend fails. When these choices are buried inside individual integrations, evaluating one choice can require changing several others.
+
+DSG makes those choices visible at a shared interface.
+
+## What DoorDash built
+
+DoorDash describes an MCP-compatible gateway with interchangeable search adapters, configured fallback, and a common result format. Each request checks an exact cache, then a semantic cache, before calling a provider. Responses carry titles, URLs, and snippets; cache entries have provider boundaries and expiration policies. Telemetry records provider, cache outcome, retrieval depth, latency, and cost. [1]
+
+This architecture gives the platform team a practical place to experiment. A provider change can be evaluated independently of a model change. A fallback decision becomes inspectable. A cached response can retain its origin instead of becoming anonymous context. The application receives evidence through a consistent contract.
+
+The broader design principle is straightforward: make web access an explicit part of the system, with its own configuration, measurements, and failure handling.
+
+## The results: lower search charges, comparable accuracy
+
+The table below reproduces selected QIU results with provider names anonymized. The reasoning model is held constant. [2, Appendix F]
+
+{% table %}
+* Search configuration
+* Retail: USD / 1,000 queries
+* Retail accuracy
+* Synthetic tail: USD / 1,000 queries
+* Synthetic tail accuracy
+---
+* Model-native search
+* $7.900
+* 93.40%
+* $10.373
+* 87.62%
+---
+* DSG + Vendor 1
+* **$0.110**
+* **93.90%**
+* **$0.146**
+* **87.79%**
+---
+* DSG + Vendor 2
+* $0.238
+* 93.81%
+* $0.386
+* 86.61%
+---
+* DSG + Vendor 3
+* $0.969
+* 92.20%
+* $2.056
+* 85.61%
+{% /table %}
+
+*Retail: 7,988 queries. Synthetic tail: 2,335 queries. Costs cover search-provider charges per 1,000 workload queries, including queries that do not invoke search; model inference is excluded. These are evaluation-period prices.* [2]
+
+Vendor 1’s reported costs imply approximately **98.6% lower search charges** on both sets. The paired tail analysis found no statistically detectable accuracy difference from model-native search. [2]
+
+For a team deciding whether to change its infrastructure, the useful question is whether a configuration meets the application’s quality threshold at a better operating cost. Small differences in headline accuracy should trigger closer evaluation of failures, rather than a universal provider ranking.
+
+DoorDash’s cost decomposition attributes most QIU savings to provider selection. Estimated savings before caching were 58.7× on retail and 69.6× on the synthetic tail; caching added smaller reductions. [2]
+
+This distinction matters when planning an experiment. Measure the effect of changing retrieval backends separately from the effect of reusing past evidence. Otherwise, an unusually repetitive test set can obscure the economics of new queries.
+
+## Caching, depth, and freshness need separate policies
+
+DoorDash’s controlled replay of 500 queries reached a **99.4% warm-cache hit rate**, with average latency falling from **4,570 ms to 1,465 ms**. [2] That result describes repeated-query reuse under the test conditions. Production expectations should come from the actual mix of repeat traffic, new questions, and expiring evidence.
+
+For an agent platform, cache policy should follow the useful life of the evidence. A stable entity lookup and a question about an event happening today should not inherit the same expiration rule. Evaluation should count stale answers as failures even when they arrive quickly and cheaply.
+
+Retrieval depth also mattered: DoorDash reports a larger accuracy gain moving from two to six results than from six to ten. Model-native search led its freshness benchmark across all five tested models. [1]
+
+These findings suggest a workload-specific evaluation strategy. Test stable lookups, recent facts, and multi-step questions separately. Within each group, measure the value of additional evidence. A sensible default for one group may be unnecessarily expensive or insufficient for another.
+
+## What this means for WebRouter
+
+WebRouter applies a related interface principle to agent web access. Its open-source project provides typed methods across search, extraction, answers, research, live data, and browser access, alongside provider fallback and response metadata for provider identity, timing, and cost where known. It also supports evaluating providers on a developer’s own queries. [3]
+
+DoorDash’s case gives that direction a concrete research agenda. Start with a fixed application workload and hold the reasoning model and prompt steady. Compare retrieval configurations using the same scoring rules. Track failed requests, retries, evidence freshness, output validity, latency, and all-in execution cost alongside answer quality.
+
+Our recommended decision metric is **cost per acceptable grounded outcome**: total execution cost divided by the number of results that meet the application’s quality and freshness requirements. This is a proposed evaluation metric, not a metric reported in DoorDash’s study. It makes a cheap but unusable answer visible in the economics.
+
+Shared semantic caching and adaptive per-query policies are useful areas for further experimentation. DoorDash’s results provide motivation for that work; they do not establish a WebRouter performance claim or a DoorDash deployment of WebRouter.
+
+## An invitation to build on the research
+
+The most useful next contribution is a reproducible experiment: a workload, its scoring rules, and a trace showing what each retrieval decision cost and achieved.
+
+If you are building grounding infrastructure, we invite you to contribute a **provider adapter, evaluation workload, or routing experiment** to [WebRouter](https://github.com/Nimbleway/webrouter). Start with the [contribution guide](https://github.com/Nimbleway/webrouter/blob/main/CONTRIBUTING.md). Help make agent web access easier to compare, inspect, and improve.
+
+---
+
+## Sources and attribution
+
+1. [DoorDash Engineering: How DoorDash Reduced LLM Search Costs by 98% Without Losing Accuracy](https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/), October 29, 2026.
+2. [Decoupling Search from Reasoning: A Vendor-Agnostic Grounding Architecture for LLM Agents](https://arxiv.org/html/2606.18947), Emmanuel Aboah Boateng, Kyle MacDonald, Amardeep Kumar, Siddharth Kodwani, and Sudeep Das. See Sections 4–5 and Appendices F–G. The paper is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This article adapts selected findings, anonymizes provider names, and adds independent analysis.
+3. [WebRouter open-source repository](https://github.com/Nimbleway/webrouter). Implementation descriptions reflect the developer preview reviewed December 1, 2026.
+
+*An independent research case study based on public sources; no DoorDash affiliation or endorsement is implied.*
