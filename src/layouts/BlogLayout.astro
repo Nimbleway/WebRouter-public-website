@@ -72,6 +72,7 @@ const canonical = new URL(canonicalPath, 'https://webrouter.net').toString();
       .post-body th,.post-body td{border:1px solid var(--line);padding:8px 10px;text-align:left}
       .post-body hr{border:0;border-top:1px dashed var(--line);margin:36px 0}
       .nav .wr-nav-links a[aria-current=page]{color:var(--orange);border-bottom-color:currentColor}
+      @media(max-width:760px){.post-body table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}.post-body td{white-space:nowrap}.post-body th{min-width:104px}}
       @media(max-width:640px){.blog-main{padding:40px 0 72px}.blog-h1{font-size:34px;letter-spacing:-1.2px}.blog-item-title{font-size:20px}.post-body{font-size:17px}}
     </style>
   </head>
