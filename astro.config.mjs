@@ -11,5 +11,7 @@ const isDev = process.argv.includes('dev');
 export default defineConfig({
   site: 'https://webrouter.net',
   outDir: 'dist',
+  // Write /blog.html and /blog/<slug>.html; Vercel's cleanUrls serves them at /blog and /blog/<slug>.
+  build: { format: 'file' },
   integrations: [markdoc(), ...(isDev ? [react(), keystatic()] : [])],
 });
