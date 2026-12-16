@@ -29,6 +29,8 @@ This architecture gives the platform team a practical place to experiment. A pro
 
 The broader design principle is straightforward: make web access an explicit part of the system, with its own configuration, measurements, and failure handling.
 
+![Comparison of two setups. Model-native search: the LLM's built-in search goes straight to the web, at $7.90 per 1,000 retail queries and 93.40% accuracy. Decoupled Search Grounding: the LLM calls an MCP gateway that checks an exact cache, then a semantic cache, and on a miss continues to search adapters V1, V2 and V3 with fallback, at $0.11 per 1,000 retail queries and 93.90% accuracy.](/blog/assets/doordash-decoupled-search-grounding.webp)
+
 ## The results: lower search charges, comparable accuracy
 
 The table below reproduces selected QIU results with provider names anonymized. The reasoning model is held constant. [2, Appendix F]
