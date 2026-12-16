@@ -21,6 +21,8 @@ For any agent performing this kind of work, grounding introduces several choices
 
 DSG makes those choices visible at a shared interface.
 
+![Model-native search loop. A user query, such as finding the price and availability for SKU 12345, goes to an LLM that reasons about a plan, calls web search as a tool, processes the results and reasons about the next step, looping until it produces an answer. Search happens inside the model's own loop.](/blog/assets/doordash-model-native-search.webp)
+
 ## What DoorDash built
 
 DoorDash describes an MCP-compatible gateway with interchangeable search adapters, configured fallback, and a common result format. Each request checks an exact cache, then a semantic cache, before calling a provider. Responses carry titles, URLs, and snippets; cache entries have provider boundaries and expiration policies. Telemetry records provider, cache outcome, retrieval depth, latency, and cost. [1]
