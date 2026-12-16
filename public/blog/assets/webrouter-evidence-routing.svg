@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="944" height="1018" viewBox="0 0 944 1018" role="img" aria-labelledby="title desc">
+<title id="title">Verifying a store-specific price</title>
+<desc id="desc">A store-specific pickup-price request is checked against cached or indexed evidence. If evidence is missing or stale, the router checks permissions, budget and deadline, then retrieves the missing evidence via Extract or Browse and checks it again. It stops with verified evidence or an unresolved reason.</desc>
+<rect width="944" height="1018" fill="#FAFBF9"/>
+<text x="46" y="71" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="700" font-size="43" fill="#102823">Verifying a store-specific price</text>
+<text x="48" y="124" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="400" font-size="23" fill="#455E56">Request a pickup price for one SKU and store, within a freshness limit.</text>
+<rect x="100" y="178" width="538" height="105" rx="14" fill="#FFFFFF" stroke="#C7D3CD" stroke-width="2"/>
+<text x="124" y="221" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="700" font-size="27" fill="#102823">Start with candidate evidence</text>
+<text x="124" y="259" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="400" font-size="22" fill="#455E56">Read the available cache or index record.</text>
+<polyline points="358,283 358,327" fill="none" stroke="#70877E" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="358.00,327.00 352.92,317.24 363.08,317.24" fill="#70877E"/>
+<rect x="100" y="327" width="538" height="139" rx="14" fill="#E8F1EC" stroke="#93AC9E" stroke-width="2"/>
+<text x="124" y="371" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="700" font-size="28" fill="#102823">Verify the evidence</text>
+<text x="124" y="412" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="400" font-size="22" fill="#455E56">Check SKU, store, pickup, price, source</text>
+<text x="124" y="445" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="400" font-size="22" fill="#455E56">and observation time against the request.</text>
+<polyline points="638,394 700,394" fill="none" stroke="#156246" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="700.00,394.00 690.24,399.08 690.24,388.92" fill="#156246"/>
+<rect x="700" y="347" width="206" height="95" rx="14" fill="#D7EEE0" stroke="#8ABE9F" stroke-width="2"/>
+<text x="718" y="385" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="700" font-size="25" fill="#156246">Verified</text>
+<text x="718" y="419" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="400" font-size="20" fill="#156246">Return evidence.</text>
+<polyline points="358,466 358,540" fill="none" stroke="#70877E" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="358.00,540.00 352.92,530.24 363.08,530.24" fill="#70877E"/>
+<text x="374" y="501" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="400" font-size="19" fill="#455E56">Evidence missing or stale</text>
+<rect x="100" y="540" width="538" height="110" rx="14" fill="#FFFFFF" stroke="#C7D3CD" stroke-width="2"/>
+<text x="124" y="583" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="700" font-size="27" fill="#102823">Can another route fit?</text>
+<text x="124" y="623" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="400" font-size="22" fill="#455E56">Check allowed routes, budget and deadline.</text>
+<polyline points="638,593 700,593" fill="none" stroke="#84421E" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="700.00,593.00 690.24,598.08 690.24,587.92" fill="#84421E"/>
+<rect x="700" y="543" width="206" height="100" rx="14" fill="#F7EDE3" stroke="#D4B8A2" stroke-width="2"/>
+<text x="718" y="583" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="700" font-size="25" fill="#84421E">Unresolved</text>
+<text x="718" y="618" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="400" font-size="20" fill="#84421E">Return the gap.</text>
+<text x="654" y="570" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#84421E">No</text>
+<polyline points="358,650 358,716" fill="none" stroke="#70877E" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="358.00,716.00 352.92,706.24 363.08,706.24" fill="#70877E"/>
+<text x="374" y="684" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="700" font-size="19" fill="#156246">Yes</text>
+<rect x="100" y="716" width="806" height="203" rx="14" fill="#FFFFFF" stroke="#C7D3CD" stroke-width="2"/>
+<text x="124" y="761" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="700" font-size="27" fill="#102823">Retrieve the missing evidence</text>
+<line x1="124" y1="791" x2="882" y2="791" stroke="#C7D3CD" stroke-width="1"/>
+<text x="124" y="826" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#102823">Store price in page</text>
+<text x="124" y="868" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="400" font-size="22" fill="#455E56">Extract from its URL.</text>
+<line x1="460" y1="813" x2="460" y2="884" stroke="#C7D3CD" stroke-width="2"/>
+<text x="487" y="826" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#102823">Store selection required</text>
+<text x="487" y="868" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="400" font-size="22" fill="#455E56">Browse, then extract from</text>
+<text x="487" y="896" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="400" font-size="22" fill="#455E56">the rendered page.</text>
+<polyline points="100,820 51,820 51,399 100,399" fill="none" stroke="#156246" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="100.00,399.00 90.24,404.08 90.24,393.92" fill="#156246"/>
+<line x1="49" y1="964" x2="92" y2="964" stroke="#156246" stroke-width="2"/>
+<text x="106" y="968" font-family="DM Sans, Arial, Helvetica, sans-serif" font-weight="400" font-size="21" fill="#455E56">Each new result passes through the same verifier.</text>
+</svg>
