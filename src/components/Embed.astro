@@ -1,0 +1,14 @@
+---
+// Markdoc {% embed %} tag: an interactive page from public/ in an iframe that sizes itself to its content.
+const { src, title, height = 420 } = Astro.props;
+---
+<iframe class="post-embed" src={src} title={title} loading="lazy" style={`height:${height}px`}></iframe>
+<script is:inline>
+  (() => {
+    const fit = (f) => { try { const d = f.contentDocument; const h = d && d.body ? Math.ceil(d.body.getBoundingClientRect().height) : 0; if (h > 0) f.style.height = h + 'px'; } catch (e) {} };
+    document.querySelectorAll('iframe.post-embed').forEach((f) => {
+      f.addEventListener('load', () => { fit(f); new ResizeObserver(() => fit(f)).observe(f.contentDocument.body); });
+      if (f.contentDocument && f.contentDocument.readyState === 'complete') fit(f);
+    });
+  })();
+</script>

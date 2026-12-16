@@ -1,0 +1,123 @@
+---
+title: When Should a Web Agent Make One More Call?
+description: A web router earns its extra call only when it returns verified evidence for less than your own harness would spend. Here is how to define that evidence, price the route, and test it.
+date: 2026-12-16
+author: Uri Knorovich
+draft: false
+---
+A shopper asks an AI assistant, **“What would I pay to pick up the black running shoes in size 10 at the Brooklyn store?”** The agent understands the question but needs a tool to retrieve the retailer’s current offer at that store.
+
+A developer could connect three tools to the agent: a search service to find the product page, a page reader to extract the price, and a browser to select the Brooklyn store if required. The agent or its application must decide which tools to call, pass results between them, and determine when it has enough evidence to answer.
+
+A **web router** gives the agent a single tool for retrieval. The agent passes the product, store, freshness requirement, and any existing context, such as the product URL. The router selects from the allowed web tools and data sources, returning the store-specific offer, its source, and observation time, or identifying what it could not establish.
+
+## Why can’t my coding harness do this itself?
+
+**It can.** A harness runs the model, gives it tools, and executes tool calls. You can let the model choose between search and browsing or write a function that makes the choice without another model turn. If your agent reads a few known sites and those rules work reliably, keeping them in the harness makes sense.
+
+Take a coding agent fixing a build. It can read the dependency version from the repository’s lockfile and finish locally if the installed package answers its question. If it needs an official migration guide, the harness passes the package name, version, and source requirement to the router, which returns the relevant passage and URL. The harness still decides whether the passage applies to the code and whether to change it. Omitting the version could produce a perfectly sourced answer for the wrong release.
+
+The value of shared routing logic becomes clearer with the store-price lookup. The agent knows which store the shopper means, but knowing whether an index reliably carries a **fresh pickup price for that retailer and store** requires repeated observations.
+
+Teams can collect these observations in their harnesses, but a shared router lets them test and reuse retrieval rules across applications. When a retailer changes how it displays pickup prices, one update fixes the route for every agent. That benefit must outweigh the additional call, latency, and work of passing context.
+
+## Define what evidence would finish the task
+
+Give the router a concrete requirement: the pickup price for a specific SKU at the Brooklyn store, observed within the past 15 minutes.
+
+Suppose a search index returns $39.99 for the right SKU without a store identifier. Another result shows $39.99 for shipping. The prices agree, but the pickup price remains unknown.
+
+An acceptable record includes the product and variant, store identifier, pickup fulfillment, price and currency, source, and observation time.
+
+A cached record read at 10:05 but observed at 08:10 is too old. If it was observed at 10:02 and the other fields match, the router can return it immediately.
+
+![Flowchart: verifying a store-specific price. Candidate evidence from a cache or index is verified against the request. Verified evidence is returned; if it is missing or stale, the router checks allowed routes, budget and deadline, then retrieves the missing evidence with Extract or Browse and verifies it again, or returns the gap as unresolved.](/blog/assets/webrouter-evidence-routing.svg)
+
+*Figure 1. The web router checks existing records and live results against the same evidence requirements before returning them to the agent. It can also start with a live lookup.*
+
+## When is it worth checking the index first?
+
+Suppose an index probe costs **$0.002** and a live lookup costs **$0.010**, including associated model costs. These are illustrative figures. Assume live retrieval always returns acceptable evidence, costs the same after a miss, and meets the deadline in either sequence.
+
+Let *p* be the probability that the index alone satisfies the request.
+
+Probing first costs $0.002 per request, plus $0.010 whenever live retrieval is still needed. The probe pays for itself when the live calls it avoids outweigh its cost:
+
+```text
+p × 0.010 > 0.002   ⟹   p > 0.20
+```
+
+At a 75% acceptance rate, probing first costs **$4.50 per 1,000 tasks**, versus **$10.00** for going live every time. At 10%, it costs **$11.00**. The same index and prices produce opposite routing decisions.
+
+Estimate *p* by retailer, evidence requirements, and freshness window. A global cache hit rate includes records the customer cannot use.
+
+{% embed src="/blog/assets/webrouter-break-even.html" title="When does an index probe pay off? Interactive break-even calculator" height=400 /%}
+
+Latency can reverse the decision. If probing leaves insufficient time for a live fallback, start live. The cost calculation only ranks routes that meet the task’s requirements.
+
+## Give each routing layer one decision to own
+
+In Nimble WebRouter’s design, each layer has a distinct responsibility:
+
+- **Task router:** Decides which tool to call next and when the evidence satisfies the request.
+- **Primitive:** Determines how to execute an individual step, such as which index Search queries or how Extract reads a page.
+- **Gateway:** Enforces developer permissions and spending limits, whether the agent uses the router or calls tools directly.
+
+For the price lookup, an agent with the product URL can skip discovery. If the page contains the store’s offer, Extract reads it directly. If store selection is required, Browse establishes that state and passes the rendered page to Extract.
+
+Fetching the URL again adds cost and could reset the store selection. Intermediate results must therefore preserve page state and provenance alongside text.
+
+The following pseudocode sketches the decision boundary, returning missing evidence when a task remains unresolved.
+
+```py
+evidence = request.supplied_evidence
+attempts = []
+
+while True:
+    result = validate(evidence, request.requirements)
+    if result.accepted:
+        return verified(result.record, result.provenance)
+
+    routes = eligible_routes(result.missing, attempts, policy)
+    route = choose_route(routes, remaining_budget(), time_left())
+    if route is None:
+        return unresolved(result.missing, attempts)
+
+    step = execute(route, evidence, limits=remaining_limits())
+    attempts.append(step.trace)  # Include failed and timed-out calls.
+    evidence = merge_compatible(evidence, step.observations)
+```
+
+The route selector excludes exhausted attempts and enforces a step cap, even when failed calls are free. The executor tracks incurred costs and enforces the deadline. Observations are merged only when entity, store, fulfillment, and time are compatible.
+
+A learned selector makes sense when its measured gains outweigh its inference cost and latency. A known URL or expired timestamp can often determine the next action with a simple rule.
+
+## Test what the router adds
+
+In an early Nimble benchmark, we gave the same Claude agent 300 research questions requiring facts from multiple sources, with access to the same five web providers.
+
+Connecting the agent directly to those providers cost an estimated **$34.47** in model and web charges. With WebRouter, the same questions cost **$45.93** with one default provider order and **$27.90** with another.
+
+In both WebRouter runs, the first provider handled every search. The cheaper order was also selected partly using those same questions. This demonstrates the impact of a fixed default. Testing the value of per-request routing requires tasks where different retrieval methods succeed and a strong fixed baseline to beat.
+
+In WebBench, our web retrieval evaluation framework, the comparison that matters is **your best harness implementation versus the same harness delegating web retrieval**.
+
+Give both the same tools, providers, task context, permissions, and budgets. Keep the model and instructions fixed, and allow the harness to use its existing caches, deterministic rules, and retries. Include all model and web costs, router fees, and additional call latency.
+
+Choose a strong fixed route on a development set as a third baseline. Lock all three configurations before evaluating them on held-out tasks. Randomize execution order and timestamp observations to identify price changes between runs.
+
+If the shared router matches a well-tuned harness on cost, quality, and latency, compare the engineering time required to maintain retrieval rules as sites change.
+
+For a sample of tasks, execute every eligible route close together and independently verify each output. The cheapest successful route **in hindsight** estimates the opportunity:
+
+- If one fixed route captures most of it, a more complex selector has little to offer.
+- If different routes win and the policy misses them using available request-time information, the traces reveal where to improve routing.
+- If every route misses the store-specific offer, the problem is source coverage.
+
+Measure **total spend across all attempts divided by independently verified successes**. Include model turns, web calls, routing overhead, retries, and failures. Report success rate, unresolved rate, and 95th-percentile request-to-result latency by workload. Otherwise, a router can appear cheaper simply by abandoning difficult tasks.
+
+For changing prices, verify against time-matched source observations. Runtime validation establishes that fields are present and consistent; independent verification can catch plausible but incorrect prices.
+
+Finally, randomly assign comparable production requests to the tuned harness or the same harness delegating retrieval to the locked routing policy.
+
+For the store-price workload, the decision to ship rests on a number the customer can audit: **How much did it cost to return 1,000 correct, fresh, store-specific prices within the deadline?**
