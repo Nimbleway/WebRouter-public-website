@@ -11,7 +11,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
-<BlogLayout title={`${post.data.title} | WebRouter blog`} description={post.data.description || undefined} canonicalPath={`/blog/${post.id}`}>
+<BlogLayout title={`${post.data.title} | WebRouter blog`} description={post.data.description || undefined} canonicalPath={`/blog/${post.id}`} markdownPath={`/blog/${post.id}.md`}>
   <a class="post-back" href="/blog">← All posts</a>
   <header class="post-head">
     <h1 class="blog-h1">{post.data.title}</h1>
